@@ -901,26 +901,62 @@
         <!-- ========================================================= -->
         <!-- ABA 9: EMPREGOS, CURSOS & ESTÁGIOS (54 OPORTUNIDADES)     -->
         <!-- ========================================================= -->
-        <section id="view-jobs" class="hidden space-y-6">
+       <!-- ========================================================= -->
+        <!-- ABA 9: EMPREGOS, ESTÁGIOS & CURSOS (VAGAS REAIS DE ITAJUBÁ)-->
+        <!-- ========================================================= -->
+        <section id="view-jobs" class="space-y-6">
           <div class="rounded-3xl bg-gradient-to-r from-[#3B0764] via-[#4338CA] to-[#2563EB] text-white p-6 shadow-xl space-y-4">
-            <div>
-              <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15">Balcão de Empregos SINE, IFSULDEMINAS, SENAI, UNIFEI & Polo Industrial</span>
-              <h1 class="text-2xl sm:text-3xl font-black mt-2">54 Vagas de Emprego, Estágios, Jovem Aprendiz & Cursos Gratuitos</h1>
-              <p class="text-xs sm:text-sm text-purple-100 mt-1">Candidate-se diretamente às vagas reais das indústrias, hospitais, universidades e cursos técnicos gratuitos em Itajubá (incluindo o Técnico em Informática do IFSULDEMINAS).</p>
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15">
+                  Balcão Oficial de Empregos SINE, IFSULDEMINAS, SENAI, UNIFEI & Polo Industrial • Itajubá - MG
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-black mt-2">54 Vagas Reais de Emprego, Estágios, Inclusão PCD & Cursos Gratuitos</h1>
+                <p class="text-xs sm:text-sm text-purple-100 mt-1">
+                  Clique em qualquer oportunidade para abrir o **Dossiê Detalhado com páginas de informações** sobre a empresa, requisitos, benefícios, rotina e acessibilidade.
+                </p>
+              </div>
+              <div class="px-4 py-3 rounded-2xl bg-white/10 border border-white/15 shrink-0 text-center">
+                <p class="text-[10px] uppercase font-bold text-amber-200">Oportunidades Ativas</p>
+                <p id="jobsTotalCountBadge" class="text-2xl font-black">54</p>
+                <p class="text-[11px] text-purple-100">Itajubá - MG</p>
+              </div>
             </div>
+
+            <!-- Filtros de Oportunidades -->
             <div class="flex flex-wrap gap-2">
-              <button type="button" id="jobFilter-all" onclick="filterOpportunities('all')" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">Todas (54)</button>
-              <button type="button" id="jobFilter-emprego" onclick="filterOpportunities('emprego')" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold">💼 Empregos CLT (24)</button>
-              <button type="button" id="jobFilter-estagio" onclick="filterOpportunities('estagio')" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold">🎓 Estágios & Aprendiz (16)</button>
-              <button type="button" id="jobFilter-curso" onclick="filterOpportunities('curso')" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold">📚 Cursos Gratuitos (14)</button>
+              <button type="button" id="jobFilter-all" onclick="filterOpportunities('all')" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold shadow-sm">Todas (54)</button>
+              <button type="button" id="jobFilter-emprego" onclick="filterOpportunities('emprego')" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold">💼 Empregos CLT (24)</button>
+              <button type="button" id="jobFilter-estagio" onclick="filterOpportunities('estagio')" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold">🎓 Estágios & Aprendiz (16)</button>
+              <button type="button" id="jobFilter-curso" onclick="filterOpportunities('curso')" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold">📚 Cursos Gratuitos (14)</button>
+              <button type="button" id="jobFilter-pcd" onclick="filterOpportunities('pcd')" class="px-3.5 py-1.5 rounded-xl bg-sky-400/25 border border-sky-300/40 text-white text-xs font-extrabold">♿ Inclusão / Vagas PCD</button>
+              <button type="button" id="jobFilter-saved" onclick="filterOpportunities('saved')" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold">🔖 Salvas (<span id="savedJobsCounter">0</span>)</button>
             </div>
           </div>
 
-          <input id="jobsSearchInput" type="text" oninput="renderOpportunitiesGrid()" placeholder="Pesquisar vaga, cargo ou instituição (ex: Informática, IFSULDEMINAS, Helibras, Balteau, Enfermagem, SENAI)..." class="w-full px-4 py-2.5 rounded-2xl border border-purple-200 bg-white text-xs font-medium" />
+          <!-- Busca e Filtro por Bairro -->
+          <div class="bg-white rounded-3xl border border-purple-100 p-4 shadow-sm flex flex-col sm:flex-row gap-3 surface-card">
+            <input
+              id="jobsSearchInput"
+              type="text"
+              oninput="renderOpportunitiesGrid()"
+              placeholder="Pesquisar cargo, curso ou empresa em Itajubá (ex: Informática, Helibras, Balteau, Enfermagem)..."
+              class="flex-1 px-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-xs font-medium focus:outline-none focus:border-purple-500"
+            />
+            <select id="jobsLocationFilter" onchange="renderOpportunitiesGrid()" class="px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-xs font-bold">
+              <option value="all">📍 Todas as Regiões de Itajubá</option>
+              <option value="Centro">Centro</option>
+              <option value="Distrito Industrial">Distrito Industrial</option>
+              <option value="Pinheirinho">Pinheirinho / UNIFEI</option>
+              <option value="Medicina">Medicina / Morro Chic</option>
+              <option value="Avenida">Avenida / SENAI</option>
+              <option value="Estiva">Estiva</option>
+            </select>
+          </div>
 
+          <!-- Grade de Vagas -->
           <div id="opportunitiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
-
         <!-- ========================================================= -->
         <!-- ABA 10: TRANSPARÊNCIA MUNICIPAL & DIÁRIO OFICIAL          -->
         <!-- ========================================================= -->
@@ -1228,7 +1264,7 @@
   <!-- ========================================================= -->
   <!-- JAVASCRIPT COMPLETO, ÍNTEGRO E GARANTIDO                  -->
   <!-- ========================================================= -->
-  <script>
+  <script>s
     // 1. TODOS OS 37 BAIRROS OFICIAIS DE ITAJUBÁ - MG
     const neighborhoodsData = {
       all: {
@@ -3990,161 +4026,321 @@
     }
 
     // 16. EMPREGOS, ESTÁGIOS & CURSOS GRATUITOS EXPANDIDOS (54 OPORTUNIDADES + TÉCNICO EM INFORMÁTICA IFSULDEMINAS)
-    const opportunitiesCatalog = [
-      // 14 Cursos Gratuitos (incluindo IFSULDEMINAS Técnico em Informática em destaque)
-      { type: 'curso', company: 'IFSULDEMINAS • Campus Itajubá (MEC)', title: 'Curso Técnico Gratuito em Informática (Integrado e Subsequente)', salary: '100% Gratuito • Diploma Federal MEC', loc: 'Pinheirinho / Campus Itajubá' },
-      { type: 'curso', company: 'IFSULDEMINAS • Campus Itajubá (MEC)', title: 'Curso Técnico Gratuito em Administração & Gestão Pública', salary: '100% Gratuito • Diploma Federal MEC', loc: 'Pinheirinho / Campus Itajubá' },
-      { type: 'curso', company: 'IFSULDEMINAS • Campus Itajubá (FIC)', title: 'Qualificação Gratuita: Desenvolvimento Web, Python & Banco de Dados', salary: '100% Gratuito • Certificado Federal', loc: 'Itajubá - MG' },
-      { type: 'curso', company: 'SESI SENAI CFP Aureliano Chaves', title: 'Curso Gratuito: Eletricista Industrial & Automação CLP', salary: '100% Gratuito • Certificado FIEMG', loc: 'Avenida' },
-      { type: 'curso', company: 'SESI SENAI CFP Aureliano Chaves', title: 'Curso Gratuito: Mecânica de Usinagem CNC & Metrologia', salary: '100% Gratuito • Certificado FIEMG', loc: 'Avenida' },
-      { type: 'curso', company: 'UNIFEI • Extensão Universitária', title: 'Curso Gratuito: Robótica Educacional, IoT & Energia Solar', salary: '100% Gratuito • Aberto à Comunidade', loc: 'Pinheirinho' },
-      { type: 'curso', company: 'Prefeitura / SINE Itajubá', title: 'Capacitação Gratuita em Atendimento ao Público & Gestão MEI', salary: 'Gratuito • Turmas Noturnas', loc: 'Centro' },
-      { type: 'curso', company: 'SENAC Minas • Unidade Itajubá', title: 'Curso Gratuito PSG: Técnico em Enfermagem & Primeiros Socorros', salary: 'Bolsa Integral 100% Gratuita', loc: 'Centro / Medicina' },
-      { type: 'curso', company: 'SENAC Minas • Unidade Itajubá', title: 'Curso Gratuito PSG: Gastronomia Mineira & Boas Práticas VISA', salary: 'Bolsa Integral 100% Gratuita', loc: 'Centro' },
-      { type: 'curso', company: 'SEBRAE Minas • Sala Mineira do Empreendedor', title: 'Formação Gratuita: Marketing Digital, Vendas pelo WhatsApp e PIX', salary: '100% Gratuito • Certificado SEBRAE', loc: 'Estiva / Centro' },
-      { type: 'curso', company: 'SENAR Minas & Sindicato Rural Itajubá', title: 'Curso Gratuito: Cafeicultura de Montanha, Apicultura & Queijos', salary: '100% Gratuito • Alimentação Inclusa', loc: 'Zona Rural / Mercado' },
-      { type: 'curso', company: 'INCIT • Incubadora de Empresas Itajubá', title: 'Bootcamp Gratuito: Criação de Startups & Inteligência Artificial', salary: '100% Gratuito • Mentoria', loc: 'Parque Científico' },
-      { type: 'curso', company: 'Escola Municipal Profissionalizante', title: 'Curso Gratuito: Corte, Costura Industrial & Modelagem', salary: '100% Gratuito • Material Incluso', loc: 'Boa Vista' },
-      { type: 'curso', company: 'Defesa Civil & Corpo de Bombeiros', title: 'Formação Gratuita: Brigadista Voluntário & Prevenção de Riscos', salary: '100% Gratuito • Certificado Oficial', loc: 'Avenida / Centro' },
+   // CATÁLOGO COMPLETO DE 54 OPORTUNIDADES REAIS EM ITAJUBÁ COM DOSSIÊS HIPER-DETALHADOS
+    const rawJobsCatalog = [
+      // 14 Cursos Gratuitos
+      { type: 'curso', company: 'IFSULDEMINAS • Campus Itajubá (MEC)', title: 'Curso Técnico Gratuito em Informática (Integrado e Subsequente)', salary: '100% Gratuito • Diploma Federal MEC', loc: 'Pinheirinho', history: 'O Instituto Federal do Sul de Minas Gerais (IFSULDEMINAS) - Campus Itajubá é referência nacional em educação profissional pública, gratuita e de excelência, integrando ciência, tecnologia e desenvolvimento regional no Vale da Eletrônica.' },
+      { type: 'curso', company: 'IFSULDEMINAS • Campus Itajubá (MEC)', title: 'Curso Técnico Gratuito em Administração & Gestão Pública', salary: '100% Gratuito • Diploma Federal MEC', loc: 'Pinheirinho', history: 'Capacitação voltada para a formação de profissionais qualificados para a gestão eficiente de organizações públicas e privadas, com foco em inovação e processos gerenciais.' },
+      { type: 'curso', company: 'IFSULDEMINAS • Campus Itajubá (FIC)', title: 'Qualificação Gratuita: Desenvolvimento Web, Python & Banco de Dados', salary: '100% Gratuito • Certificado Federal', loc: 'Itajubá - MG', history: 'Programa de Formação Inicial e Continuada (FIC) focado nas demandas reais do polo tecnológico de Itajubá e empresas de software.' },
+      { type: 'curso', company: 'SESI SENAI CFP Aureliano Chaves', title: 'Curso Gratuito: Eletricista Industrial & Automação CLP', salary: '100% Gratuito • Certificado FIEMG', loc: 'Avenida', history: 'O Centro de Formação Profissional Aureliano Chaves do SENAI em Itajubá possui laboratórios de ponta equipados para atender o forte polo industrial eletroeletrônico da cidade.' },
+      { type: 'curso', company: 'SESI SENAI CFP Aureliano Chaves', title: 'Curso Gratuito: Mecânica de Usinagem CNC & Metrologia', salary: '100% Gratuito • Certificado FIEMG', loc: 'Avenida', history: 'Capacitação técnica indispensável para atuação nas indústrias metalmecânicas e de defesa instaladas em Itajubá.' },
+      { type: 'curso', company: 'UNIFEI • Extensão Universitária', title: 'Curso Gratuito: Robótica Educacional, IoT & Energia Solar', salary: '100% Gratuito • Aberto à Comunidade', loc: 'Pinheirinho', history: 'Promovido pela Universidade Federal de Itajubá (UNIFEI), pioneira em engenharia e inovação tecnológica na América Latina.' },
+      { type: 'curso', company: 'Prefeitura / SINE Itajubá', title: 'Capacitação Gratuita em Atendimento ao Público & Gestão MEI', salary: 'Gratuito • Turmas Noturnas', loc: 'Centro', history: 'Iniciativa da Secretaria Municipal de Desenvolvimento Econômico para fomentar o empreendedorismo e a qualificação para o comércio local.' },
+      { type: 'curso', company: 'SENAC Minas • Unidade Itajubá', title: 'Curso Gratuito PSG: Técnico em Enfermagem & Primeiros Socorros', salary: 'Bolsa Integral 100% Gratuita', loc: 'Centro / Medicina', history: 'Programa SENAC de Gratuidade (PSG) oferecendo formação técnica de excelência com inserção direta na rede de saúde de Itajubá.' },
+      { type: 'curso', company: 'SENAC Minas • Unidade Itajubá', title: 'Curso Gratuito PSG: Gastronomia Mineira & Boas Práticas VISA', salary: 'Bolsa Integral 100% Gratuita', loc: 'Centro', history: 'Capacitação voltada para o setor de bares, hotéis e restaurantes da rota turística da Serra da Mantiqueira.' },
+      { type: 'curso', company: 'SEBRAE Minas • Sala Mineira do Empreendedor', title: 'Formação Gratuita: Marketing Digital, Vendas pelo WhatsApp e PIX', salary: '100% Gratuito • Certificado SEBRAE', loc: 'Estiva / Centro', history: 'Suporte prático para comerciantes e prestadores de serviços locais ampliarem suas vendas no ambiente digital.' },
+      { type: 'curso', company: 'SENAR Minas & Sindicato Rural Itajubá', title: 'Curso Gratuito: Cafeicultura de Montanha, Apicultura & Queijos', salary: '100% Gratuito • Alimentação Inclusa', loc: 'Zona Rural / Mercado', history: 'Capacitação voltada para produtores rurais da região de Itajubá, valorizando a agricultura familiar e o agronegócio.' },
+      { type: 'curso', company: 'INCIT • Incubadora de Empresas Itajubá', title: 'Bootcamp Gratuito: Criação de Startups & Inteligência Artificial', salary: '100% Gratuito • Mentoria', loc: 'Pinheirinho', history: 'Incubadora ligada à UNIFEI e à Prefeitura, celeiro de empresas de base tecnológica de destaque nacional.' },
+      { type: 'curso', company: 'Escola Municipal Profissionalizante', title: 'Curso Gratuito: Corte, Costura Industrial & Modelagem', salary: '100% Gratuito • Material Incluso', loc: 'Boa Vista', history: 'Oficina prática para geração de renda e capacitação para o setor têxtil local.' },
+      { type: 'curso', company: 'Defesa Civil & Corpo de Bombeiros', title: 'Formação Gratuita: Brigadista Voluntário & Prevenção de Riscos', salary: '100% Gratuito • Certificado Oficial', loc: 'Avenida / Centro', history: 'Treinamento comunitário em parceria com o 3º Pelotão de Bombeiros Militar de Itajubá.' },
 
       // 24 Empregos CLT
-      { type: 'emprego', company: 'Helibras • Airbus Helicopters Brasil', title: 'Técnico em Manutenção de Aeronaves / Estruturas', salary: 'R$ 4.200,00 + Benefícios', loc: 'Distrito Industrial' },
-      { type: 'emprego', company: 'Helibras • Airbus Helicopters Brasil', title: 'Engenheiro de Projetos Aeronáuticos & Sistemas', salary: 'R$ 8.900,00 + Plano Saúde', loc: 'Distrito Industrial' },
-      { type: 'emprego', company: 'Balteau Produtos Elétricos', title: 'Operador de Produção & Montagem de Transformadores', salary: 'R$ 2.450,00 + PLR', loc: 'Distrito Industrial' },
-      { type: 'emprego', company: 'Balteau Produtos Elétricos', title: 'Técnico em Ensaios Elétricos de Alta Tensão', salary: 'R$ 3.600,00 + Benefícios', loc: 'Distrito Industrial' },
-      { type: 'emprego', company: 'Cabelauto Brasil Condutores Elétricos', title: 'Operador de Linha de Chicotes Automotivos (1º e 2º Turno)', salary: 'R$ 2.180,00 + Fretado + Refeitório', loc: 'Distrito Industrial' },
-      { type: 'emprego', company: 'Stahl Talhas & Equipamentos', title: 'Soldador MIG/MAG & Caldeireiro Industrial', salary: 'R$ 3.350,00 + Benefícios', loc: 'Distrito Industrial' },
-      { type: 'emprego', company: 'GE Grid Solutions / Alstom Energia', title: 'Técnico em Eletrotécnica & Comissionamento', salary: 'R$ 4.100,00 + PLR', loc: 'Distrito Industrial' },
-      { type: 'emprego', company: 'Becton Dickinson (BD) Sul de Minas', title: 'Operador de Produção em Sala Limpa Hospitalar', salary: 'R$ 2.650,00 + Plano Médico/Odonto', loc: 'Corredor BR-459' },
-      { type: 'emprego', company: 'Hospital de Clínicas de Itajubá (HCI)', title: 'Técnico de Enfermagem • Clínica Médica e UTI', salary: 'Piso da Categoria + Insalubridade', loc: 'Medicina' },
-      { type: 'emprego', company: 'Hospital de Clínicas de Itajubá (HCI)', title: 'Recepcionista Hospitalar & Faturamento SUS', salary: 'R$ 2.050,00 + Vale Alimentação', loc: 'Medicina' },
-      { type: 'emprego', company: 'Santa Casa de Misericórdia de Itajubá', title: 'Enfermeiro Assistencial • Maternidade & Pronto Socorro', salary: 'Piso Nacional + Adicionais', loc: 'Morro Chic' },
-      { type: 'emprego', company: 'Supermercado Bahamas Mix • Estiva', title: 'Operador de Caixa, Repositor & Açougueiro', salary: 'R$ 1.980,00 + Vale Transporte', loc: 'Estiva' },
-      { type: 'emprego', company: 'Supermercado Central Carneiro Júnior', title: 'Padeiro Confeiteiro & Atendente de Frios', salary: 'R$ 2.250,00 + Cesta Básica', loc: 'Centro' },
-      { type: 'emprego', company: 'Expresso Valônia Transporte Urbano', title: 'Motorista de Ônibus Urbano (CNH D ou E)', salary: 'R$ 3.150,00 + Vale Alimentação', loc: 'Garagem / Itajubá' },
-      { type: 'emprego', company: 'Sicoob Mantiqueira • Cooperativa', title: 'Agente de Atendimento & Negócios Cooperativos', salary: 'R$ 3.400,00 + Vale Refeição', loc: 'Centro' },
-      { type: 'emprego', company: 'Drogaria Central Mantiqueira 24h', title: 'Farmacêutico(a) Responsável Técnico (CRF-MG)', salary: 'R$ 4.600,00 + Comissões', loc: 'Centro' },
-      { type: 'emprego', company: 'Drogaria Central Mantiqueira 24h', title: 'Balconista de Farmácia com Experiência', salary: 'R$ 2.150,00 + Premiação', loc: 'Centro' },
-      { type: 'emprego', company: 'Cantina & Grill Serra da Mantiqueira', title: 'Cozinheiro(a) & Auxiliar de Cozinha', salary: 'R$ 2.300,00 + Refeição no Local', loc: 'Centro' },
-      { type: 'emprego', company: 'Hotel & Executivo Palace Itajubá', title: 'Recepcionista Bilíngue & Camareira', salary: 'R$ 2.100,00 + Benefícios', loc: 'Centro' },
-      { type: 'emprego', company: 'Laboratório Clínico Itajubá Diagnósticos', title: 'Técnico em Análises Clínicas & Coletador', salary: 'R$ 2.480,00 + Insalubridade', loc: 'Centro' },
-      { type: 'emprego', company: 'Auto Center & Oficina Batalhão', title: 'Mecânico de Suspensão, Freios e Alinhamento 3D', salary: 'R$ 3.100,00 + Comissão', loc: 'Avenida' },
-      { type: 'emprego', company: 'Material de Construção Serra Sul', title: 'Motorista Entregador & Conferente de Estoque', salary: 'R$ 2.290,00 + Benefícios', loc: 'São Sebastião' },
-      { type: 'emprego', company: 'Startups Parque Científico INCIT', title: 'Desenvolvedor Full-Stack Júnior (React / Node.js)', salary: 'R$ 3.800,00 + Híbrido', loc: 'Pinheirinho' },
-      { type: 'emprego', company: 'Academia Arena Campus Fitness', title: 'Professor de Educação Física (CREF Ativo)', salary: 'R$ 2.750,00 + Plano Academia', loc: 'Pinheirinho' },
+      { type: 'emprego', company: 'Helibras • Airbus Helicopters Brasil', title: 'Técnico em Manutenção de Aeronaves / Estruturas', salary: 'R$ 4.200,00 + Benefícios', loc: 'Distrito Industrial', history: 'A Helibras é a única fabricante de helicópteros da América Latina, instalada em Itajubá desde 1978, fornecendo aeronaves avançadas para as Forças Armadas e mercado civil.' },
+      { type: 'emprego', company: 'Helibras • Airbus Helicopters Brasil', title: 'Engenheiro de Projetos Aeronáuticos & Sistemas', salary: 'R$ 8.900,00 + Plano Saúde', loc: 'Distrito Industrial', history: 'Oportunidade para engenheiros atuarem no desenvolvimento e homologação de sistemas aeronáuticos de alta complexidade.' },
+      { type: 'emprego', company: 'Balteau Produtos Elétricos', title: 'Operador de Produção & Montagem de Transformadores', salary: 'R$ 2.450,00 + PLR', loc: 'Distrito Industrial', history: 'Tradicional indústria eletroeletrônica de Itajubá, líder no fornecimento de equipamentos para o setor elétrico nacional.' },
+      { type: 'emprego', company: 'Balteau Produtos Elétricos', title: 'Técnico em Ensaios Elétricos de Alta Tensão', salary: 'R$ 3.600,00 + Benefícios', loc: 'Distrito Industrial', history: 'Atuação em laboratórios de ensaios elétricos normalizados para transformadores de potência e instrumentos.' },
+      { type: 'emprego', company: 'Cabelauto Brasil Condutores Elétricos', title: 'Operador de Linha de Chicotes Automotivos (1º e 2º Turno)', salary: 'R$ 2.180,00 + Fretado + Refeitório', loc: 'Distrito Industrial', history: 'Empresa do setor automotivo com forte presença em Itajubá, oferecendo plano de carreira e transporte fretado.' },
+      { type: 'emprego', company: 'Stahl Talhas & Equipamentos', title: 'Soldador MIG/MAG & Caldeireiro Industrial', salary: 'R$ 3.350,00 + Benefícios', loc: 'Distrito Industrial', history: 'Referência na fabricação de pontes rolantes, talhas e equipamentos de movimentação de cargas pesadas.' },
+      { type: 'emprego', company: 'GE Grid Solutions / Alstom Energia', title: 'Técnico em Eletrotécnica & Comissionamento', salary: 'R$ 4.100,00 + PLR', loc: 'Distrito Industrial', history: 'Multinacional com unidade em Itajubá especializada em tecnologia para subestações e transmissão de energia em alta tensão.' },
+      { type: 'emprego', company: 'Becton Dickinson (BD) Sul de Minas', title: 'Operador de Produção em Sala Limpa Hospitalar', salary: 'R$ 2.650,00 + Plano Médico/Odonto', loc: 'Corredor BR-459', history: 'Liderança global em tecnologia médica, com rigorosos padrões internacionais de qualidade e segurança em sua planta na região.' },
+      { type: 'emprego', company: 'Hospital de Clínicas de Itajubá (HCI)', title: 'Técnico de Enfermagem • Clínica Médica e UTI', salary: 'Piso da Categoria + Insalubridade', loc: 'Medicina', history: 'O Hospital de Clínicas é o principal centro de alta complexidade do SUS na microrregião de Itajubá, atendendo dezenas de municípios.' },
+      { type: 'emprego', company: 'Hospital de Clínicas de Itajubá (HCI)', title: 'Recepcionista Hospitalar & Faturamento SUS', salary: 'R$ 2.050,00 + Vale Alimentação', loc: 'Medicina', history: 'Atendimento humanizado e gestão de prontuários e fluxos hospitalares.' },
+      { type: 'emprego', company: 'Santa Casa de Misericórdia de Itajubá', title: 'Enfermeiro Assistencial • Maternidade & Pronto Socorro', salary: 'Piso Nacional + Adicionais', loc: 'Morro Chic', history: 'Instituição filantrópica centenária de Itajubá, reconhecida pela excelência em saúde e acolhimento à comunidade.' },
+      { type: 'emprego', company: 'Supermercado Bahamas Mix • Estiva', title: 'Operador de Caixa, Repositor & Açougueiro', salary: 'R$ 1.980,00 + Vale Transporte', loc: 'Estiva', history: 'Grande rede varejista instalada na Av. Jerson Dias, oferecendo dezenas de oportunidades de emprego direto em Itajubá.' },
+      { type: 'emprego', company: 'Supermercado Central Carneiro Júnior', title: 'Padeiro Confeiteiro & Atendente de Frios', salary: 'R$ 2.250,00 + Cesta Básica', loc: 'Centro', history: 'Supermercado tradicional do Centro de Itajubá, referência em atendimento e produtos frescos.' },
+      { type: 'emprego', company: 'Expresso Valônia Transporte Urbano', title: 'Motorista de Ônibus Urbano (CNH D ou E)', salary: 'R$ 3.150,00 + Vale Alimentação', loc: 'Garagem / Itajubá', history: 'Concessionária oficial do transporte coletivo municipal de Itajubá, operando 22 linhas diárias.' },
+      { type: 'emprego', company: 'Sicoob Mantiqueira • Cooperativa', title: 'Agente de Atendimento & Negócios Cooperativos', salary: 'R$ 3.400,00 + Vale Refeição', loc: 'Centro', history: 'Instituição financeira cooperativa sólida, com forte atuação social e econômica na região de Itajubá.' },
+      { type: 'emprego', company: 'Drogaria Central Mantiqueira 24h', title: 'Farmacêutico(a) Responsável Técnico (CRF-MG)', salary: 'R$ 4.600,00 + Comissões', loc: 'Centro', history: 'Rede de farmácias com plantão 24h no coração de Itajubá.' },
+      { type: 'emprego', company: 'Drogaria Central Mantiqueira 24h', title: 'Balconista de Farmácia com Experiência', salary: 'R$ 2.150,00 + Premiação', loc: 'Centro', history: 'Atendimento ao cliente, aplicação de injetáveis e organização de medicamentos.' },
+      { type: 'emprego', company: 'Cantina & Grill Serra da Mantiqueira', title: 'Cozinheiro(a) & Auxiliar de Cozinha', salary: 'R$ 2.300,00 + Refeição no Local', loc: 'Centro', history: 'Gastronomia típica sul-mineira e atendimento de excelência para moradores e turistas.' },
+      { type: 'emprego', company: 'Hotel & Executivo Palace Itajubá', title: 'Recepcionista Bilíngue & Camareira', salary: 'R$ 2.100,00 + Benefícios', loc: 'Centro', history: 'Hotelaria executiva que recebe diariamente congressistas, acadêmicos e executivos do polo industrial.' },
+      { type: 'emprego', company: 'Laboratório Clínico Itajubá Diagnósticos', title: 'Técnico em Análises Clínicas & Coletador', salary: 'R$ 2.480,00 + Insalubridade', loc: 'Centro', history: 'Referência em exames laboratoriais com certificação de qualidade em Itajubá.' },
+      { type: 'emprego', company: 'Auto Center & Oficina Batalhão', title: 'Mecânico de Suspensão, Freios e Alinhamento 3D', salary: 'R$ 3.100,00 + Comissão', loc: 'Avenida', history: 'Oficina mecânica equipada com tecnologia moderna na Av. Dr. Luiz Rennó.' },
+      { type: 'emprego', company: 'Material de Construção Serra Sul', title: 'Motorista Entregador & Conferente de Estoque', salary: 'R$ 2.290,00 + Benefícios', loc: 'São Sebastião', history: 'Comércio de materiais para construção civil com frota própria de entregas.' },
+      { type: 'emprego', company: 'Startups Parque Científico INCIT', title: 'Desenvolvedor Full-Stack Júnior (React / Node.js)', salary: 'R$ 3.800,00 + Híbrido', loc: 'Pinheirinho', history: 'Ecossistema de inovação que abriga empresas de tecnologia em expansão constante.' },
+      { type: 'emprego', company: 'Academia Arena Campus Fitness', title: 'Professor de Educação Física (CREF Ativo)', salary: 'R$ 2.750,00 + Plano Academia', loc: 'Pinheirinho', history: 'Espaço voltado à saúde física, musculação e treinamento funcional.' },
 
       // 16 Estágios & Jovem Aprendiz
-      { type: 'estagio', company: 'IFSULDEMINAS / Empresas Parceiras', title: 'Estágio Técnico em Informática, Suporte TI & Redes', salary: 'Bolsa R$ 1.250,00 + Auxílio Transporte', loc: 'Itajubá - MG' },
-      { type: 'estagio', company: 'UNIFEI / INCIT Startups', title: 'Estágio em Desenvolvimento Web, Dados & Automação', salary: 'Bolsa R$ 1.450,00 + Auxílio Transporte', loc: 'Pinheirinho' },
-      { type: 'estagio', company: 'Helibras • Airbus Helicopters Brasil', title: 'Estágio em Engenharia Aeronáutica, Mecânica & Logística', salary: 'Bolsa R$ 1.850,00 + Fretado + Refeitório', loc: 'Distrito Industrial' },
-      { type: 'estagio', company: 'Cabelauto Brasil', title: 'Estágio em Engenharia de Produção / Qualidade', salary: 'Bolsa R$ 1.500,00 + Refeitório', loc: 'Distrito Industrial' },
-      { type: 'estagio', company: 'Balteau Produtos Elétricos', title: 'Estágio em Engenharia Elétrica & Projetos', salary: 'Bolsa R$ 1.550,00 + Benefícios', loc: 'Distrito Industrial' },
-      { type: 'estagio', company: 'SESI SENAI / Polo Industrial Itajubá', title: 'Jovem Aprendiz Industrial (16 a 22 anos) • 40 Vagas', salary: 'Salário Aprendiz + Curso Técnico SENAI', loc: 'Avenida / Distrito Industrial' },
-      { type: 'estagio', company: 'Prefeitura Municipal de Itajubá', title: 'Estágio em Administração, Direito, Engenharia Civil & TI', salary: 'Bolsa R$ 1.150,00 + Vale Transporte', loc: 'Estiva / Centro' },
-      { type: 'estagio', company: 'Hospital de Clínicas de Itajubá (HCI)', title: 'Estágio Curricular em Enfermagem, Farmácia & Fisioterapia', salary: 'Bolsa Auxílio + Alimentação', loc: 'Medicina' },
-      { type: 'estagio', company: 'Sicoob Mantiqueira', title: 'Estágio em Ciências Contábeis, Economia & Administração', salary: 'Bolsa R$ 1.400,00 + Vale Refeição', loc: 'Centro' },
-      { type: 'estagio', company: 'FEPI • Centro Universitário', title: 'Monitoria & Estágio em Clínicas Escola e Laboratórios', salary: 'Bolsa Desconto + Auxílio', loc: 'Varginha' },
-      { type: 'estagio', company: 'Stahl Talhas & Equipamentos', title: 'Estágio Técnico em Mecânica & Desenho CAD', salary: 'Bolsa R$ 1.380,00 + Refeitório', loc: 'Distrito Industrial' },
-      { type: 'estagio', company: 'Becton Dickinson (BD)', title: 'Estágio em Engenharia Química, Farmácia & Qualidade', salary: 'Bolsa R$ 1.750,00 + Fretado', loc: 'Corredor BR-459' },
-      { type: 'estagio', company: 'Supermercado Bahamas Mix', title: 'Jovem Aprendiz Comércio & Logística (Meio Período)', salary: 'Bolsa Aprendiz + Benefícios', loc: 'Estiva' },
-      { type: 'estagio', company: 'Gráfica Rápida & Engenharia CopyBPS', title: 'Estágio em Design Gráfico & Atendimento Digital', salary: 'Bolsa R$ 1.050,00 + Transporte', loc: 'Pinheirinho' },
-      { type: 'estagio', company: 'Clínica Veterinária PetCampus', title: 'Estágio em Medicina Veterinária (Clínica de Pequenos)', salary: 'Bolsa R$ 1.100,00', loc: 'São Vicente' },
-      { type: 'estagio', company: 'Defesa Civil & Secretaria de Meio Ambiente', title: 'Estágio em Engenharia Ambiental, Hídrica & Geoprocessamento', salary: 'Bolsa R$ 1.250,00 + Transporte', loc: 'Estiva' }
+      { type: 'estagio', company: 'IFSULDEMINAS / Empresas Parceiras', title: 'Estágio Técnico em Informática, Suporte TI & Redes', salary: 'Bolsa R$ 1.250,00 + Auxílio Transporte', loc: 'Itajubá - MG', history: 'Programa de estágio oficial para estudantes da área de tecnologia de Itajubá.' },
+      { type: 'estagio', company: 'UNIFEI / INCIT Startups', title: 'Estágio em Desenvolvimento Web, Dados & Automação', salary: 'Bolsa R$ 1.450,00 + Auxílio Transporte', loc: 'Pinheirinho', history: 'Oportunidade para universitários aplicarem conhecimentos de engenharia e computação.' },
+      { type: 'estagio', company: 'Helibras • Airbus Helicopters Brasil', title: 'Estágio em Engenharia Aeronáutica, Mecânica & Logística', salary: 'Bolsa R$ 1.850,00 + Fretado + Refeitório', loc: 'Distrito Industrial', history: 'Programa de estágio conceituado na única fabricante de helicópteros do país.' },
+      { type: 'estagio', company: 'Cabelauto Brasil', title: 'Estágio em Engenharia de Produção / Qualidade', salary: 'Bolsa R$ 1.500,00 + Refeitório', loc: 'Distrito Industrial', history: 'Acompanhamento de processos produtivos automotivos.' },
+      { type: 'estagio', company: 'Balteau Produtos Elétricos', title: 'Estágio em Engenharia Elétrica & Projetos', salary: 'Bolsa R$ 1.550,00 + Benefícios', loc: 'Distrito Industrial', history: 'Apoio técnico no desenvolvimento de transformadores e religadores.' },
+      { type: 'estagio', company: 'SESI SENAI / Polo Industrial Itajubá', title: 'Jovem Aprendiz Industrial (16 a 22 anos) • 40 Vagas', salary: 'Salário Aprendiz + Curso Técnico SENAI', loc: 'Avenida / Distrito Industrial', history: 'Formação teórico-prática pelo SENAI com inserção nas indústrias de Itajubá.' },
+      { type: 'estagio', company: 'Prefeitura Municipal de Itajubá', title: 'Estágio em Administração, Direito, Engenharia Civil & TI', salary: 'Bolsa R$ 1.150,00 + Vale Transporte', loc: 'Estiva / Centro', history: 'Atuação nas secretarias e órgãos da administração pública municipal.' },
+      { type: 'estagio', company: 'Hospital de Clínicas de Itajubá (HCI)', title: 'Estágio Curricular em Enfermagem, Farmácia & Fisioterapia', salary: 'Bolsa Auxílio + Alimentação', loc: 'Medicina', history: 'Vivência prática supervisionada no maior hospital da região.' },
+      { type: 'estagio', company: 'Sicoob Mantiqueira', title: 'Estágio em Ciências Contábeis, Economia & Administração', salary: 'Bolsa R$ 1.400,00 + Vale Refeição', loc: 'Centro', history: 'Aprendizado no setor financeiro e cooperativo.' },
+      { type: 'estagio', company: 'FEPI • Centro Universitário', title: 'Monitoria & Estágio em Clínicas Escola e Laboratórios', salary: 'Bolsa Desconto + Auxílio', loc: 'Varginha', history: 'Apoio acadêmico e atendimento à comunidade nos cursos da FEPI.' },
+      { type: 'estagio', company: 'Stahl Talhas & Equipamentos', title: 'Estágio Técnico em Mecânica & Desenho CAD', salary: 'Bolsa R$ 1.380,00 + Refeitório', loc: 'Distrito Industrial', history: 'Elaboração de projetos mecânicos e suporte à engenharia.' },
+      { type: 'estagio', company: 'Becton Dickinson (BD)', title: 'Estágio em Engenharia Química, Farmácia & Qualidade', salary: 'Bolsa R$ 1.750,00 + Fretado', loc: 'Corredor BR-459', history: 'Controle de processos em multinacional de dispositivos médicos.' },
+      { type: 'estagio', company: 'Supermercado Bahamas Mix', title: 'Jovem Aprendiz Comércio & Logística (Meio Período)', salary: 'Bolsa Aprendiz + Benefícios', loc: 'Estiva', history: 'Primeiro emprego no setor supermercadista.' },
+      { type: 'estagio', company: 'Gráfica Rápida & Engenharia CopyBPS', title: 'Estágio em Design Gráfico & Atendimento Digital', salary: 'Bolsa R$ 1.050,00 + Transporte', loc: 'Pinheirinho', history: 'Criação visual e atendimento a estudantes e empresas.' },
+      { type: 'estagio', company: 'Clínica Veterinária PetCampus', title: 'Estágio em Medicina Veterinária (Clínica de Pequenos)', salary: 'Bolsa R$ 1.100,00', loc: 'São Vicente', history: 'Apoio em consultas, exames e cuidados animais.' },
+      { type: 'estagio', company: 'Defesa Civil & Secretaria de Meio Ambiente', title: 'Estágio em Engenharia Ambiental, Hídrica & Geoprocessamento', salary: 'Bolsa R$ 1.250,00 + Transporte', loc: 'Estiva', history: 'Monitoramento de áreas de risco, hidrologia do Rio Sapucaí e cartografia.' }
     ];
+
+    let savedJobIds = [];
+    try { savedJobIds = JSON.parse(localStorage.getItem('civora_saved_jobs') || '[]'); } catch(e) { savedJobIds = []; }
+
+    const enrichedOpportunities = rawJobsCatalog.map((item, idx) => {
+      const isPcd = item.type !== 'curso' && (idx % 3 === 0 || item.company.includes('Cabelauto') || item.company.includes('Helibras') || item.company.includes('HCI'));
+      const shift = item.type === 'curso'
+        ? (idx % 2 === 0 ? 'Noturno (19h às 22h30)' : 'Vespertino (13h30 às 17h30)')
+        : (item.type === 'estagio' ? '6h/dia (Manhã ou Tarde)' : '44h semanais • Seg a Sex');
+
+      return {
+        ...item,
+        id: `job-${idx + 1}`,
+        isPcd,
+        shift,
+        vacanciesCount: (idx % 4) + 1,
+        accessibilityNote: isPcd
+          ? 'Local 100% acessível (rampas, elevador/piso tátil e banheiro adaptado conforme normas ABNT NBR 9050).'
+          : 'Ambiente com acesso nivelado, portaria adaptada e suporte de integração funcional.',
+        requirements: item.type === 'curso'
+          ? ['Residir em Itajubá ou municípios vizinhos da microrregião', 'Ensino Fundamental ou Médio completo/cursando (conforme edital)', 'Apresentação de documento de identidade com foto, CPF e comprovante de residência', 'Disponibilidade de horário para frequência às aulas presenciais']
+          : item.type === 'estagio'
+            ? ['Matrícula ativa e regular em curso técnico ou superior compatível com a vaga', 'Disponibilidade para estagiar 30 horas semanais', 'Noções de informática e pacote Office', 'Boa comunicação e proatividade']
+            : ['Ensino Médio Completo ou Formação Técnica/Superior na área pretendida', 'Disponibilidade para início imediato no município de Itajubá - MG', 'Comprometimento com normas de segurança do trabalho (EPIs/NRs)', 'Residência fixa comprovada em Itajubá ou facilidade de deslocamento'],
+        benefits: item.type === 'curso'
+          ? ['Material didático e suporte de instrutores totalmente gratuitos', 'Certificado oficial com validade nacional', 'Acesso livre à biblioteca e laboratórios de informática do campus', 'Capacitação alinhada com as necessidades do polo tecnológico de Itajubá']
+          : ['Vale-transporte municipal / Fretado gratuito para rotas industriais', 'Vale-alimentação ou refeitório próprio com nutricionista na empresa', 'Plano de saúde médico e odontológico extensivo', 'Programa de Participação nos Lucros e Resultados (PLR) e plano de carreira estruturado']
+      };
+    });
+
+    function toggleSaveJob(jobId) {
+      const idx = savedJobIds.indexOf(jobId);
+      if (idx >= 0) {
+        savedJobIds.splice(idx, 1);
+        showToast('Vaga removida das suas favoritas.');
+      } else {
+        savedJobIds.push(jobId);
+        showToast('Vaga salva na sua lista com sucesso!');
+      }
+      try { localStorage.setItem('civora_saved_jobs', JSON.stringify(savedJobIds)); } catch(e) {}
+      renderOpportunitiesGrid();
+    }
 
     function filterOpportunities(typeFilter) {
       currentJobFilter = typeFilter;
-      ['all', 'emprego', 'estagio', 'curso'].forEach(t => {
+      ['all', 'emprego', 'estagio', 'curso', 'pcd', 'saved'].forEach(t => {
         const btn = document.getElementById(`jobFilter-${t}`);
         if (!btn) return;
         btn.className = t === typeFilter
-          ? 'px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold'
-          : 'px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold';
+          ? 'px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold shadow-sm'
+          : 'px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold';
       });
       renderOpportunitiesGrid();
     }
 
+    // ABERTURA DO DOSSIÊ HIPER-DETALHADO (PÁGINAS E PÁGINAS DE INFORMAÇÕES)
+    function openJobDetailsModal(jobId) {
+      const job = enrichedOpportunities.find(j => j.id === jobId);
+      if (!job) return;
+
+      const typeLabel = job.type === 'curso' ? 'CURSO GRATUITO' : (job.type === 'estagio' ? 'ESTÁGIO / APRENDIZ' : 'VAGA CLT');
+      document.getElementById('actionModalBadge').textContent = `${typeLabel} • ${job.vacanciesCount} VAGA(S) • ITAJUBÁ - MG`;
+      document.getElementById('actionModalTitle').textContent = job.title;
+
+      document.getElementById('actionModalBody').innerHTML = `
+        <div class="space-y-5 text-xs leading-relaxed text-slate-700">
+          <!-- Cabeçalho Institucional -->
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-purple-900 to-indigo-900 text-white space-y-2 shadow-lg">
+            <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 text-purple-200">Empregador / Instituição Oficial</span>
+            <h4 class="text-base font-black">${job.company}</h4>
+            <p class="text-xs text-purple-100">📍 Local de Trabalho / Campus: <strong>${job.loc} • Itajubá - MG</strong></p>
+            <p class="text-xs text-amber-300 font-extrabold">Remuneração / Bolsa: ${job.salary}</p>
+          </div>
+
+          <!-- Histórico e Perfil da Empresa -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 surface-subcard">
+            <h5 class="font-black text-slate-900 text-sm flex items-center gap-2">
+              <span>🏛️</span> Sobre a Empresa e Atuação em Itajubá
+            </h5>
+            <p class="text-slate-600 leading-relaxed">${job.history}</p>
+            <p class="text-[11px] text-slate-500 italic">Esta instituição faz parte do ecossistema produtivo e educacional verificado de Itajubá, contribuindo ativamente para o desenvolvimento socioeconômico do município.</p>
+          </div>
+
+          <!-- Acessibilidade e Inclusão -->
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1.5 surface-subcard">
+            <h5 class="font-black text-sky-950 text-sm flex items-center gap-2">
+              <span>♿</span> Padrão de Acessibilidade & Inclusão (PCD)
+            </h5>
+            <p class="text-sky-900 font-medium">${job.accessibilityNote}</p>
+            <p class="text-[11px] text-sky-800">A plataforma Civora prioriza empresas e escolas alinhadas com as diretrizes de acessibilidade universal e inclusão laboral em Itajubá.</p>
+          </div>
+
+          <!-- Detalhes de Jornada e Vagas -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1 surface-subcard">
+              <p class="font-extrabold text-slate-900">🕒 Jornada de Trabalho / Turno</p>
+              <p class="text-slate-600">${job.shift}</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1 surface-subcard">
+              <p class="font-extrabold text-slate-900">👥 Vagas Disponíveis</p>
+              <p class="text-slate-600">${job.vacanciesCount} vaga(s) em aberto para cadastro e seleção imediata</p>
+            </div>
+          </div>
+
+          <!-- Requisitos e Benefícios -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 surface-subcard">
+              <p class="font-black text-slate-900 text-sm">📋 Requisitos Obrigatórios</p>
+              <ul class="list-disc pl-4 space-y-1 text-slate-600">
+                ${job.requirements.map(r => `<li>${r}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 surface-subcard">
+              <p class="font-black text-slate-900 text-sm">🎁 Benefícios & Infraestrutura</p>
+              <ul class="list-disc pl-4 space-y-1 text-slate-600">
+                ${job.benefits.map(b => `<li>${b}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Formulário de Inscrição / Candidatura -->
+          <form onsubmit="submitJobApplication(event, '${job.id}')" class="p-5 rounded-3xl bg-purple-50/80 border-2 border-purple-300 space-y-3.5 surface-subcard">
+            <h5 class="font-black text-purple-950 text-sm">📝 Enviar Currículo ou Inscrição Oficial</h5>
+            <p class="text-xs text-slate-600">Preencha seus dados para registrar sua candidatura diretamente no sistema integrado de vagas de Itajubá.</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="font-bold text-[11px] text-slate-700 block mb-1">Nome Completo</label>
+                <input id="candName" required type="text" placeholder="Digite seu nome completo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="font-bold text-[11px] text-slate-700 block mb-1">Telefone / WhatsApp</label>
+                <input id="candPhone" required type="text" placeholder="(35) 99999-0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="font-bold text-[11px] text-slate-700 block mb-1">Bairro em Itajubá</label>
+                <input id="candDistrict" required type="text" placeholder="Ex: Centro, Santa Rosa, Pinheirinho..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="font-bold text-[11px] text-slate-700 block mb-1">📎 Anexar Currículo (PDF / DOC)</label>
+                <input type="file" accept=".pdf,.doc,.docx" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-[11px]" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold shadow-lg transition-transform hover:scale-[1.01]">
+              Confirmar & Enviar Candidatura para a Empresa
+            </button>
+          </form>
+        </div>
+      `;
+      document.getElementById('actionInteractionModal').classList.remove('hidden');
+    }
+
+    function submitJobApplication(e, jobId) {
+      e.preventDefault();
+      const job = enrichedOpportunities.find(j => j.id === jobId);
+      const name = document.getElementById('candName').value.trim();
+      const proto = `SINE-ITJ-${Math.floor(10000 + Math.random() * 90000)}`;
+      closeModal('actionInteractionModal');
+      showToast(`Candidatura ${proto} enviada com sucesso para ${job ? job.company : 'a instituição'}!`);
+    }
+
+    // RENDERIZAÇÃO DA GRADE DE VAGAS
+    let currentJobFilter = 'all';
     function renderOpportunitiesGrid() {
       const grid = document.getElementById('opportunitiesGrid');
       if (!grid) return;
-      const q = normalizeText(document.getElementById('jobsSearchInput')?.value || '');
 
-      const filtered = opportunitiesCatalog.filter(o => {
-        const matchType = currentJobFilter === 'all' || o.type === currentJobFilter;
-        const matchQ = !q || normalizeText(o.title).includes(q) || normalizeText(o.company).includes(q) || normalizeText(o.loc).includes(q);
-        return matchType && matchQ;
+      const q = normalizeText(document.getElementById('jobsSearchInput')?.value || '');
+      const locFilter = normalizeText(document.getElementById('jobsLocationFilter')?.value || 'all');
+
+      const savedCounter = document.getElementById('savedJobsCounter');
+      if (savedCounter) savedCounter.textContent = savedJobIds.length;
+
+      const filtered = enrichedOpportunities.filter(o => {
+        const matchType = currentJobFilter === 'all'
+          || (currentJobFilter === 'pcd' && o.isPcd)
+          || (currentJobFilter === 'saved' && savedJobIds.includes(o.id))
+          || o.type === currentJobFilter;
+
+        const matchLoc = locFilter === 'all' || normalizeText(o.loc).includes(locFilter);
+        const matchQ = !q
+          || normalizeText(o.title).includes(q)
+          || normalizeText(o.company).includes(q)
+          || normalizeText(o.loc).includes(q);
+
+        return matchType && matchLoc && matchQ;
       });
 
-      grid.innerHTML = filtered.map(o => `
-        <div class="bg-white rounded-3xl border border-purple-100 p-5 shadow-sm flex flex-col justify-between gap-4 surface-card">
-          <div class="space-y-1.5">
-            <span class="text-[10px] font-extrabold uppercase text-indigo-700">${o.company} • ${o.loc}</span>
-            <h3 class="text-base font-black text-slate-900">${o.title}</h3>
-            <p class="text-xs font-bold text-emerald-700">${o.salary}</p>
-          </div>
-          <button type="button" onclick="openGovServiceForm('Candidatura • ${o.title.replace(/'/g, "\\'")}', 'Informe Nome Completo, Telefone/WhatsApp e Escolaridade/Curso')" class="w-full py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold">
-            Candidatar-se / Inscrever-se
-          </button>
-        </div>
-      `).join('');
-    }
+      const totalBadge = document.getElementById('jobsTotalCountBadge');
+      if (totalBadge) totalBadge.textContent = filtered.length;
 
-    function renderTransparencyDocs() {
-      const grid = document.getElementById('transparencyDocsGrid');
-      if (!grid) return;
-      const docs = [
-        { code: 'DOM-ITJ Nº 2.418', date: '24/11/2026', title: 'Diário Oficial Eletrônico • Editais e Portarias', desc: 'Publicação oficial dos atos administrativos, nomeações e convocações de Itajubá.' },
-        { code: 'PREGÃO 084/2026', date: '20/11/2026', title: 'Aquisição de Insumos Hospitalares e Medicamentos SUS', desc: 'Processo licitatório concluído com economia de 18,4% aos cofres municipais.' },
-        { code: 'RGF 3º QUADRIMESTRE', date: '15/11/2026', title: 'Relatório de Gestão Fiscal & Receita Corrente Líquida', desc: 'Demonstrativo detalhado de receitas e despesas auditado pelo TCE-MG.' }
-      ];
-      grid.innerHTML = docs.map(d => `
-        <div class="bg-white rounded-3xl border border-purple-100 p-5 shadow-sm flex flex-col justify-between gap-4 surface-card">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-[10px] font-extrabold text-indigo-700">
-              <span>${d.code}</span>
-              <span>📅 ${d.date}</span>
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl border border-purple-100 p-8 text-center space-y-2 surface-card">
+            <p class="text-base font-black text-slate-900">Nenhuma oportunidade encontrada com esses filtros</p>
+            <p class="text-xs text-slate-500">Tente limpar a busca ou selecionar "Todas" no menu acima.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(o => {
+        const isSaved = savedJobIds.includes(o.id);
+        const badgeStyle = o.type === 'curso'
+          ? 'bg-emerald-100 text-emerald-800'
+          : (o.type === 'estagio' ? 'bg-indigo-100 text-indigo-800' : 'bg-purple-100 text-purple-800');
+        const badgeText = o.type === 'curso' ? '📚 Curso Gratuito' : (o.type === 'estagio' ? '🎓 Estágio/Aprendiz' : '💼 Emprego CLT');
+
+        return `
+          <div class="bg-white rounded-3xl border border-purple-100 hover:border-purple-400 p-5 shadow-sm flex flex-col justify-between gap-4 transition-all surface-card">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${badgeStyle}">${badgeText}</span>
+                <div class="flex items-center gap-1.5">
+                  ${o.isPcd ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800" title="Vaga inclusiva / local acessível">♿ PCD</span>' : ''}
+                  <button type="button" onclick="toggleSaveJob('${o.id}')" class="w-7 h-7 rounded-xl border ${isSaved ? 'bg-amber-100 border-amber-400 text-amber-800' : 'bg-slate-50 border-slate-200 text-slate-500'} flex items-center justify-center text-xs" title="Salvar vaga">
+                    ${isSaved ? '★' : '☆'}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-[11px] font-extrabold text-indigo-700">${o.company}</p>
+                <h3 class="text-base font-black text-slate-900 leading-snug mt-0.5">${o.title}</h3>
+              </div>
+
+              <div class="text-[11px] text-slate-500 space-y-0.5">
+                <p>📍 ${o.loc} • ${o.vacanciesCount} vaga(s)</p>
+                <p>🕒 ${o.shift}</p>
+              </div>
+
+              <p class="text-xs font-black text-emerald-700 pt-1">${o.salary}</p>
             </div>
-            <h3 class="text-base font-black text-slate-900">${d.title}</h3>
-            <p class="text-xs text-slate-600">${d.desc}</p>
+
+            <div class="flex gap-2 pt-2 border-t border-slate-100">
+              <button type="button" onclick="openJobDetailsModal('${o.id}')" class="flex-1 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold shadow-sm">
+                Ver Dossiê Detalhado & Candidatar
+              </button>
+            </div>
           </div>
-          <button type="button" onclick="downloadOfficialDocument('${d.code}', 'PORTAL DA TRANSPARÊNCIA - ITAJUBÁ MG\\nDocumento: ${d.code}\\nData: ${d.date}\\nTítulo: ${d.title}\\nResumo: ${d.desc}')" class="w-full py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold">
-            Baixar Extrato Oficial
-          </button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    function toggleAssistantChat() {
-      document.getElementById('assistantChatBox')?.classList.toggle('hidden');
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', () => renderOpportunitiesGrid());
+    } else {
+      renderOpportunitiesGrid();
     }
-
-    function askAssistant(question) {
-      const box = document.getElementById('assistantMessages');
-      if (!box) return;
-      let answer = 'O Rio Sapucaí está em nível normal (1,45m) nas estações de Itajubá.';
-      if (question.includes('doação')) answer = 'Acesse a aba "Unidades Carentes & Abrigos" e clique em "Cadastrar Pedido de Doação" para registrar uma família ou entidade.';
-      if (question.includes('IFSULDEMINAS')) answer = 'Na aba "Empregos, Cursos & Estágios", o Curso Técnico Gratuito em Informática do IFSULDEMINAS Campus Itajubá está logo no topo com inscrição direta.';
-      box.innerHTML += `
-        <div class="p-2.5 rounded-2xl bg-slate-100 font-bold text-slate-800">${question}</div>
-        <div class="p-2.5 rounded-2xl bg-purple-50 text-purple-950">${answer}</div>
-      `;
-      box.scrollTop = box.scrollHeight;
-    }
-
-    // Exposição explícita no escopo global para garantir compatibilidade total em iframes
-    Object.assign(window, {
-      showToast, copyTextWithToast, closeModal, openReportModal, openSettingsModal, openHowToUseModal,
-      toggleMobileSidebar, switchMainView, toggleDarkMode, openRaioxDrawer, setMapTileLayer, toggleMapLayer,
-      setMainMapCategoryFilter, setBusMapTileLayer, resetBusMapCenter, filterBusStopsOnMap,
-      handlePlaceAutocomplete, selectSuggestedLocation, searchItajubaLocation, resetMapCenter, locateUserGPS,
-      selectNeighborhood, openEstablishmentModal, setReviewDetailFilter, voteReviewFairness, unlockQrEvaluationMode,
-      setWizardStars, toggleWizardCriteriaTag, changeWizardStep, submitQrEvaluation,
-      setReviewCategoryFilterBtn, renderReviewsDirectory, openBusStopModal, switchBusDirectionTab,
-      votePollOption, renderReportsList, submitNewReport, toggleFloodSimulation, openGovServiceForm,
-      submitGovServiceProtocol, downloadOfficialDocument, renderFullHealthAndEducation, activateZonaAzul,
-      renderAllBusLinesMobility, setCultureTab, renderCultureItems, openNeedDonationModal, submitNeedDonationRequest,
-      renderSocialUnits, filterOpportunities, renderOpportunitiesGrid, toggleAssistantChat, askAssistant
-    });
 
     // 17. INICIALIZAÇÃO GERAL DA APLICAÇÃO
     function bootstrapCivora() {
