@@ -2452,11 +2452,17 @@ try {
     });
 
     let switchedToFallback = false;
-    streetTileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      maxNativeZoom: 19,
+    streetTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxNativeZoom: 18,
       maxZoom: 19,
-      subdomains: 'abcd',
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO • Civora Itajubá - MG'
+      attribution: '&copy; Esri, OpenStreetMap contributors • Civora Itajubá - MG'
+    });
+
+    streetTileLayer.on('tileerror', function () {
+      if (!switchedToFallback) {
+        switchedToFallback = true;
+        streetTileLayer.setUrl('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
+      }
     });
 
 streetTileLayer.on('tileerror', function () {
