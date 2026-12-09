@@ -232,7 +232,7 @@ Menu
 </button>
 <button type="button" data-nav="jobs" onclick="switchMainView('jobs')" class="nav-btn">
 <span>💼 Empregos, Cursos & Estágios</span>
-<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-200">54 Vagas</span>
+<span id="sidebarJobsBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-200">156+ Vagas</span>
 </button>
 <button type="button" data-nav="transparency" onclick="switchMainView('transparency')" class="nav-btn">
 <span>📊 Transparência & Diário</span>
@@ -901,26 +901,108 @@ Solicitar Cartão Passe Fácil Valônia
 <!-- ========================================================= -->
 <!-- ABA 9: EMPREGOS, CURSOS & ESTÁGIOS (54 OPORTUNIDADES) -->
 <!-- ========================================================= -->
+<!-- ========================================================= -->
+<!-- ABA 9: EMPREGOS, CURSOS & ESTÁGIOS (156+ OPORTUNIDADES)    -->
+<!-- ========================================================= -->
 <section id="view-jobs" class="hidden space-y-6">
-<div class="rounded-3xl bg-gradient-to-r from-[#3B0764] via-[#4338CA] to-[#2563EB] text-white p-6 shadow-xl space-y-4">
-<div>
-<span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15">Balcão de Empregos SINE, IFSULDEMINAS, SENAI, UNIFEI & Polo Industrial</span>
-<h1 class="text-2xl sm:text-3xl font-black mt-2">54 Vagas de Emprego, Estágios, Jovem Aprendiz & Cursos Gratuitos</h1>
-<p class="text-xs sm:text-sm text-purple-100 mt-1">Candidate-se diretamente às vagas reais das indústrias, hospitais, universidades e cursos técnicos gratuitos em Itajubá (incluindo o Técnico em Informática do IFSULDEMINAS).</p>
-</div>
-<div class="flex flex-wrap gap-2">
-<button type="button" id="jobFilter-all" onclick="filterOpportunities('all')" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">Todas (54)</button>
-<button type="button" id="jobFilter-emprego" onclick="filterOpportunities('emprego')" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold">💼 Empregos CLT (24)</button>
-<button type="button" id="jobFilter-estagio" onclick="filterOpportunities('estagio')" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold">🎓 Estágios & Aprendiz (16)</button>
-<button type="button" id="jobFilter-curso" onclick="filterOpportunities('curso')" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold">📚 Cursos Gratuitos (14)</button>
-</div>
-</div>
+  <div class="rounded-3xl bg-gradient-to-r from-[#3B0764] via-[#4338CA] to-[#2563EB] text-white p-6 shadow-xl space-y-4">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1.5 max-w-2xl">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 text-amber-200">
+          Balcão de Empregos SINE, IFSULDEMINAS, SENAI, UNIFEI & Polo Industrial
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-black">
+          <span id="jobsHeroTotalCount">156</span> Oportunidades: Empregos, Estágios & Cursos Gratuitos
+        </h1>
+        <p class="text-xs sm:text-sm text-purple-100">
+          Clique em qualquer vaga ou curso para abrir o <strong>dossiê completo em 4 páginas</strong> com detalhes da função, perfil da empresa/instituição, fotos, benefícios e inscrição.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <div class="px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-center">
+          <p class="text-[10px] uppercase font-bold text-purple-200">Oportunidades</p>
+          <p id="jobsTotalActiveStat" class="text-xl font-black">156</p>
+        </div>
+        <div class="px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-center">
+          <p class="text-[10px] uppercase font-bold text-amber-200">Salvas</p>
+          <p id="jobsSavedStat" class="text-xl font-black text-amber-300">0</p>
+        </div>
+        <div class="px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-center">
+          <p class="text-[10px] uppercase font-bold text-emerald-200">Inscritos</p>
+          <p id="jobsAppliedStat" class="text-xl font-black text-emerald-300">0</p>
+        </div>
+      </div>
+    </div>
 
-<input id="jobsSearchInput" type="text" oninput="renderOpportunitiesGrid()" placeholder="Pesquisar vaga, cargo ou instituição (ex: Informática, IFSULDEMINAS, Helibras, Balteau, Enfermagem, SENAI)..." class="w-full px-4 py-2.5 rounded-2xl border border-purple-200 bg-white text-xs font-medium" />
+    <div class="flex flex-wrap gap-2 pt-1">
+      <button type="button" id="jobFilter-all" onclick="filterOpportunities('all')" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">
+        Todas (<span id="countAllOpps">156</span>)
+      </button>
+      <button type="button" id="jobFilter-emprego" onclick="filterOpportunities('emprego')" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold">
+        💼 Empregos CLT (<span id="countEmpregoOpps">52</span>)
+      </button>
+      <button type="button" id="jobFilter-estagio" onclick="filterOpportunities('estagio')" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold">
+        🎓 Estágios & Aprendiz (<span id="countEstagioOpps">52</span>)
+      </button>
+      <button type="button" id="jobFilter-curso" onclick="filterOpportunities('curso')" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold">
+        📚 Cursos Gratuitos (<span id="countCursoOpps">52</span>)
+      </button>
+      <button type="button" id="jobFilter-saved" onclick="filterOpportunities('saved')" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold">
+        🔖 Salvas (<span id="jobsSavedTabCount">0</span>)
+      </button>
+    </div>
+  </div>
 
-<div id="opportunitiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  <div class="bg-white rounded-3xl border border-purple-100 p-4 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-3 surface-card">
+    <div class="md:col-span-6">
+      <input
+        id="jobsSearchInput"
+        type="text"
+        oninput="renderOpportunitiesGrid()"
+        placeholder="Buscar por vaga, curso, empresa (IFSULDEMINAS, Helibras, Balteau, UNIFEI, HCI) ou bairro..."
+        class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-xs font-medium focus:outline-none focus:border-purple-500"
+      />
+    </div>
+    <div class="md:col-span-3">
+      <select id="jobsAreaFilter" onchange="renderOpportunitiesGrid()" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-xs font-bold">
+        <option value="all">Todas as Áreas</option>
+        <option value="Tecnologia & TI">💻 Tecnologia & TI</option>
+        <option value="Indústria & Engenharia">🏭 Indústria & Engenharia</option>
+        <option value="Saúde">🏥 Saúde & Enfermagem</option>
+        <option value="Comércio & Administrativo">🏢 Comércio & Administrativo</option>
+        <option value="Logística & Serviços">🚚 Logística & Serviços</option>
+      </select>
+    </div>
+    <div class="md:col-span-3">
+      <select id="jobsShiftFilter" onchange="renderOpportunitiesGrid()" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-xs font-bold">
+        <option value="all">Todos os Turnos</option>
+        <option value="Integral (Comercial)">☀️ Integral / Comercial</option>
+        <option value="Meio Período (Manhã/Tarde)">🌤️ Meio Período</option>
+        <option value="Noturno">🌙 Noturno</option>
+        <option value="Escala 12x36 / Turnos">🔄 Escala / Turnos</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+    <p id="jobsResultsLabel" class="text-xs font-extrabold text-slate-600">Exibindo oportunidades em Itajubá - MG</p>
+    <button type="button" onclick="resetJobFilters()" class="text-xs font-extrabold text-purple-700 hover:underline">
+      Limpar filtros
+    </button>
+  </div>
+
+  <div id="opportunitiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+  <div class="bg-white rounded-3xl border border-purple-100 p-5 shadow-sm space-y-3 surface-card">
+    <div class="flex items-center justify-between">
+      <h3 class="text-base font-extrabold text-slate-900">📋 Minhas Candidaturas & Inscrições Nesta Sessão</h3>
+      <span class="text-[11px] font-bold text-slate-500">Protocolos registrados</span>
+    </div>
+    <div id="myJobApplicationsList" class="space-y-2 text-xs text-slate-500">
+      <p>Nenhuma candidatura enviada ainda. Clique em qualquer vaga acima para abrir as páginas detalhadas e se inscrever.</p>
+    </div>
+  </div>
 </section>
-
 <!-- ========================================================= -->
 <!-- ABA 10: TRANSPARÊNCIA MUNICIPAL & DIÁRIO OFICIAL -->
 <!-- ========================================================= -->
@@ -3896,147 +3978,661 @@ renderSocialUnits();
 showToast('Seu pedido de doação foi publicado na lista!');
 }
 
-// 19. 54 VAGAS, ESTÁGIOS & CURSOS GRATUITOS (INCLUINDO TÉCNICO EM INFORMÁTICA IFSULDEMINAS)
-const opportunitiesData = [
-{
-id: 'opp-ifsul-info',
-cat: 'curso',
-badge: 'Curso Técnico Gratuito • MEC',
-title: 'Técnico em Informática • IFSULDEMINAS Campus Itajubá',
-org: 'IFSULDEMINAS • Campus Itajubá',
-info: 'Formação técnica gratuita em desenvolvimento de sistemas, redes, banco de dados e manutenção.'
-},
-{
-id: 'opp-helibras-1',
-cat: 'emprego',
-badge: 'Indústria Aeronáutica • CLT',
-title: 'Técnico em Manutenção Aeronáutica / Produção',
-org: 'Helibras • Distrito Industrial, Itajubá',
-info: 'Atuação em montagem e integração industrial com benefícios completos.'
-},
-{
-id: 'opp-balteau-1',
-cat: 'emprego',
-badge: 'Indústria Elétrica • CLT',
-title: 'Técnico Eletrotécnico / Montagem de Transformadores',
-org: 'Balteau Produtos Elétricos • Itajubá',
-info: 'Vaga para o polo eletroeletrônico de Itajubá com vale-transporte e refeitório.'
-},
-{
-id: 'opp-hci-1',
-cat: 'emprego',
-badge: 'Saúde Hospitalar',
-title: 'Técnico(a) em Enfermagem • Atendimento Hospitalar',
-org: 'Hospital de Clínicas de Itajubá (HCI) / Rede Saúde',
-info: 'Escalas organizadas com foco em assistência humanizada ao paciente.'
+// 19. 156+ OPORTUNIDADES (52 EMPREGOS + 52 ESTÁGIOS/APRENDIZ + 52 CURSOS GRATUITOS) COM DOSSIÊ EM 4 PÁGINAS E FOTOS
+const savedJobIds = new Set();
+const submittedApplications = [];
+let activeDossierOppId = null;
+let activeDossierPage = 1;
+
+const companyPhotoBank = {
+  ifsuldeminas: {
+    photo: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80',
+    caption: 'Laboratórios de Informática, Redes e Desenvolvimento • IFSULDEMINAS Campus Itajubá',
+    about: 'O Instituto Federal do Sul de Minas (IFSULDEMINAS) oferece ensino público, gratuito e de qualidade em Itajubá, unindo formação técnica profissionalizante, laboratórios práticos, projetos de extensão e integração com o setor de tecnologia e indústria.',
+    hq: 'Campus Itajubá • Pinheirinho / Corredor BPS, Itajubá - MG',
+    culture: 'Ambiente acadêmico-técnico focado em prática de laboratório, projetos integradores, iniciação tecnológica e preparação direta para o mercado ou ensino superior.'
+  },
+  helibras: {
+    photo: 'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=900&q=80',
+    caption: 'Planta Aeronáutica & Engenharia de Precisão • Distrito Industrial de Itajubá',
+    about: 'A Helibras (Airbus Helicopters Brasil) é referência nacional na fabricação, personalização e manutenção de helicópteros a partir de Itajubá, contando com altos padrões de engenharia aeronáutica, qualidade e segurança operacional.',
+    hq: 'Rua Wilbur Wright, 2000 • Distrito Industrial, Itajubá - MG',
+    culture: 'Cultura industrial de alta precisão, processos auditados, segurança rigorosa, desenvolvimento contínuo e planos estruturados de carreira.'
+  },
+  balteau: {
+    photo: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80',
+    caption: 'Linha de Engenharia Elétrica & Ensaios • Polo Industrial de Itajubá',
+    about: 'A Balteau Produtos Elétricos atua na fabricação de transformadores de instrumentos e soluções elétricas para geração, transmissão e distribuição de energia, sendo tradicional empregadora de técnicos e engenheiros em Itajubá.',
+    hq: 'Av. Poços de Caldas, 1450 • Distrito Industrial, Itajubá - MG',
+    culture: 'Foco em qualidade técnica, metrologia elétrica, normas internacionais e trabalho colaborativo entre engenharia e produção.'
+  },
+  saude: {
+    photo: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80',
+    caption: 'Estrutura Assistencial & Equipe Multiprofissional • Rede de Saúde de Itajubá',
+    about: 'A rede hospitalar e de saúde de Itajubá (como o Hospital de Clínicas de Itajubá - HCI, Santa Casa e unidades municipais) presta assistência vital à população do município e de dezenas de cidades do Sul de Minas.',
+    hq: 'Corredor Medicina / Morro Chic / Centro • Itajubá - MG',
+    culture: 'Atendimento humanizado, protocolos clínicos rigorosos, trabalho em equipe 24 horas e compromisso social com a vida.'
+  },
+  unifei_ti: {
+    photo: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
+    caption: 'Inovação, Software & Parque Tecnológico • Corredor BPS, Itajubá',
+    about: 'O ecossistema universitário e tecnológico de Itajubá — com UNIFEI, Parque Científico e Tecnológico (INCIT) e empresas de base tecnológica — conecta pesquisa aplicada, engenharia, inteligência artificial e desenvolvimento de software.',
+    hq: 'Av. BPS • Pinheirinho / Parque Científico, Itajubá - MG',
+    culture: 'Ambiente colaborativo, prototipagem rápida, inovação aberta e forte ligação entre universidades, startups e indústrias.'
+  },
+  senai: {
+    photo: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=900&q=80',
+    caption: 'Oficinas de Aprendizagem Industrial & Automação • Itajubá',
+    about: 'A formação profissional industrial e técnica em Itajubá prepara jovens e trabalhadores para automação, eletroeletrônica, usinagem, logística e gestão industrial com foco prático.',
+    hq: 'Rua Dr. Luiz Rennó, 715 • Bairro Avenida, Itajubá - MG',
+    culture: 'Aprendizagem mão na massa, segurança do trabalho (NR-10 / NR-12) e conexão direta com empresas do polo industrial.'
+  }
+};
+
+function attachCompanyProfile(item, idx) {
+  const hay = normalizeText(`${item.title} ${item.org} ${item.area}`);
+  let profileKey = null;
+
+  if (hay.includes('ifsuldeminas') || hay.includes('informatica')) {
+    profileKey = 'ifsuldeminas';
+  } else if (hay.includes('helibras') || hay.includes('aeronaut')) {
+    profileKey = 'helibras';
+  } else if (hay.includes('balteau') || hay.includes('transformador') || hay.includes('ge grid')) {
+    profileKey = 'balteau';
+  } else if (item.area === 'Saúde' || hay.includes('hci') || hay.includes('santa casa')) {
+    profileKey = 'saude';
+  } else if (item.area === 'Tecnologia & TI' || hay.includes('unifei') || hay.includes('incit')) {
+    profileKey = 'unifei_ti';
+  } else if (hay.includes('senai') || hay.includes('aprendiz')) {
+    profileKey = 'senai';
+  } else if (idx % 4 === 0) {
+    profileKey = idx % 8 === 0 ? 'helibras' : 'saude';
+  }
+
+  const prof = profileKey ? companyPhotoBank[profileKey] : null;
+  return {
+    ...item,
+    photo: prof ? prof.photo : null,
+    photoCaption: prof ? prof.caption : null,
+    companyAbout: prof
+      ? prof.about
+      : `${item.org} atua em Itajubá - MG na área de ${item.area}, contribuindo para o desenvolvimento econômico, produtivo ou educacional do município.`,
+    companyHq: prof ? prof.hq : `${item.district}, Itajubá - MG`,
+    companyCulture: prof
+      ? prof.culture
+      : `Operação local com foco em cumprimento de metas, segurança, atendimento de qualidade e evolução profissional em ${item.district}.`,
+    selectionSteps: [
+      '1. Cadastro e envio da ficha pela plataforma Civora',
+      '2. Triagem curricular / análise de requisitos básicos',
+      '3. Entrevista técnica ou dinâmica / matrícula conforme edital',
+      '4. Convocação e início das atividades em Itajubá - MG'
+    ],
+    dailyRoutine: [
+      `Atuação no turno ${item.shift} no bairro ${item.district}`,
+      item.cat === 'curso'
+        ? 'Aulas teóricas e práticas, atividades em laboratório/oficina e avaliações periódicas'
+        : 'Execução das tarefas da função seguindo normas de qualidade, segurança e prazos internos',
+      'Comunicação direta com a coordenação/liderança local e registro de entregas'
+    ]
+  };
 }
-];
 
-const extraJobTitles = ['Auxiliar de Produção Industrial', 'Analista Administrativo', 'Operador de Logística & Estoque', 'Atendente Comercial & Caixa', 'Técnico em Eletrônica / Automação'];
-const extraInternTitles = ['Estágio em Engenharia / Tecnologia', 'Jovem Aprendiz Administrativo', 'Estágio em Saúde / Enfermagem', 'Jovem Aprendiz Produção & Qualidade'];
-const extraCourseTitles = ['Curso Gratuito de Lógica & Programação', 'Capacitação Profissional SENAI / Municipal', 'Inglês & Informática Básica Gratuitos', 'Qualificação em Gestão & Empreendedorismo'];
+function build156Opportunities() {
+  const list = [];
 
-for (let i = 5; i <= 54; i++) {
-let cat = 'emprego';
-let title = '';
-let org = 'Balcão de Empregos & Parceiros • Itajubá - MG';
-let badge = 'Emprego CLT';
+  const featured = [
+    {
+      id: 'opp-ifsul-info',
+      cat: 'curso',
+      area: 'Tecnologia & TI',
+      badge: 'Curso Técnico Gratuito • MEC',
+      title: 'Técnico em Informática • IFSULDEMINAS Campus Itajubá',
+      org: 'IFSULDEMINAS • Campus Itajubá',
+      district: 'Pinheirinho / Corredor BPS',
+      shift: 'Meio Período (Manhã/Tarde)',
+      compensation: '100% Gratuito • Bolsa Permanência (Edital)',
+      spots: '40 vagas',
+      urgent: true,
+      info: 'Formação técnica gratuita em desenvolvimento de sistemas, programação web, redes de computadores, banco de dados, lógica computacional e manutenção de equipamentos.',
+      requirements: [
+        'Ensino Fundamental concluído (modalidade Integrada) ou Ensino Médio (Subsequente)',
+        'Inscrição dentro do prazo do processo seletivo / edital do IFSULDEMINAS',
+        'Interesse em tecnologia, lógica e computação'
+      ],
+      benefits: [
+        'Curso 100% gratuito mantido pela Rede Federal (MEC)',
+        'Acesso a laboratórios de informática e projetos de extensão',
+        'Auxílios estudantis (alimentação, transporte ou permanência) conforme perfil socioeconômico'
+      ]
+    },
+    {
+      id: 'opp-helibras-1',
+      cat: 'emprego',
+      area: 'Indústria & Engenharia',
+      badge: 'Indústria Aeronáutica • CLT',
+      title: 'Técnico(a) em Manutenção Aeronáutica e Montagem Industrial',
+      org: 'Helibras • Airbus Helicopters Brasil',
+      district: 'Distrito Industrial',
+      shift: 'Integral (Comercial)',
+      compensation: 'R$ 4.650,00 + Benefícios',
+      spots: '4 vagas',
+      urgent: true,
+      info: 'Atuação em montagem estrutural, integração de sistemas, inspeção de qualidade e suporte técnico aeronáutico na unidade de Itajubá.',
+      requirements: [
+        'Curso Técnico em Mecânica, Aeronáutica, Aviônica ou Mecatrônica',
+        'Leitura e interpretação de desenhos técnicos e especificações',
+        'Atenção a detalhes e normas aeronáuticas/industriais'
+      ],
+      benefits: [
+        'Plano de saúde e odontológico',
+        'Refeitório na empresa e transporte fretado por Itajubá',
+        'PLR (Participação nos Lucros e Resultados) e previdência'
+      ]
+    },
+    {
+      id: 'opp-unifei-estagio-1',
+      cat: 'estagio',
+      area: 'Tecnologia & TI',
+      badge: 'Estágio em TI & Inovação • 30h',
+      title: 'Estágio em Desenvolvimento de Software e Suporte de Sistemas',
+      org: 'UNIFEI / Parque Científico & Tecnológico (INCIT)',
+      district: 'Pinheirinho / BPS',
+      shift: 'Meio Período (Manhã/Tarde)',
+      compensation: 'Bolsa R$ 1.300,00 + Auxílio Transporte',
+      spots: '6 vagas',
+      urgent: true,
+      info: 'Desenvolvimento de interfaces web, manutenção de sistemas internos, testes e apoio técnico a projetos de tecnologia em Itajubá.',
+      requirements: [
+        'Cursando Técnico em Informática (IFSULDEMINAS) ou Graduação em TI/Engenharia (UNIFEI/FEPI)',
+        'Conhecimentos básicos em HTML, CSS, JavaScript, Python ou SQL'
+      ],
+      benefits: [
+        'Horário compatível com aulas no campus',
+        'Experiência prática em projetos reais de inovação',
+        'Certificado de estágio supervisionado'
+      ]
+    }
+  ];
 
-if (i <= 24) {
-cat = 'emprego';
-title = extraJobTitles[i % extraJobTitles.length] + ` #${i}`;
-org = i % 2 === 0 ? 'IMBEL / Cabelauto • Itajubá' : 'Comércio & Serviços • Itajubá';
-badge = 'Emprego CLT';
-} else if (i <= 40) {
-cat = 'estagio';
-title = extraInternTitles[i % extraInternTitles.length] + ` #${i}`;
-org = i % 2 === 0 ? 'UNIFEI / Polo Tecnológico • Itajubá' : 'SESI SENAI / Empresas • Itajubá';
-badge = 'Estágio / Aprendiz';
-} else {
-cat = 'curso';
-title = extraCourseTitles[i % extraCourseTitles.length] + ` #${i}`;
-org = i % 2 === 0 ? 'IFSULDEMINAS / Rede Pública • Itajubá' : 'Qualifica Itajubá • Gratuito';
-badge = 'Curso Gratuito';
+  featured.forEach((f, i) => list.push(attachCompanyProfile(f, i)));
+
+  const jobRoles = [
+    'Técnico Eletrotécnico', 'Analista de Suporte de TI', 'Assistente Administrativo', 'Auxiliar de Logística e Estoque',
+    'Operador de Máquinas CNC', 'Enfermeiro(a) Assistencial', 'Técnico(a) em Enfermagem', 'Consultor(a) de Vendas',
+    'Analista de Controle de Qualidade', 'Auxiliar de Produção Industrial', 'Desenvolvedor(a) Web Júnior', 'Assistente de Recursos Humanos',
+    'Operador(a) de Caixa e Atendimento', 'Mecânico(a) de Manutenção Industrial', 'Assistente Fiscal e Contábil', 'Farmacêutico(a) / Balconista de Farmácia',
+    'Analista de Logística e PCP', 'Soldador(a) / Montador(a) Estrutural', 'Recepcionista Clínico e Hospitalar', 'Técnico(a) em Segurança do Trabalho',
+    'Analista de Compras e Suprimentos', 'Motorista Urbano / Entregador', 'Auxiliar de Cozinha e Refeitório', 'Eletricista de Manutenção Predial',
+    'Analista de Projetos Elétricos', 'Supervisor(a) de Turno Operacional', 'Assistente de Marketing Digital', 'Técnico(a) em Eletrônica e Automação'
+  ];
+
+  const jobOrgs = [
+    ['Balteau Produtos Elétricos', 'Distrito Industrial'],
+    ['IMBEL • Fábrica de Itajubá', 'IMBEL'],
+    ['Cabelauto Brasil', 'Distrito Industrial'],
+    ['Hospital de Clínicas de Itajubá (HCI)', 'Medicina'],
+    ['Santa Casa de Misericórdia', 'Morro Chic'],
+    ['Comércio & Calçadão Central', 'Centro'],
+    ['Supermercado Bahamas / Rede Local', 'Estiva / Varginha'],
+    ['Polo Tecnológico INCIT • Itajubá', 'Pinheirinho / BPS'],
+    ['Stahl Talhas e Equipamentos', 'Distrito Industrial'],
+    ['GE Grid Solutions Itajubá', 'Distrito Industrial']
+  ];
+
+  const internRoles = [
+    'Estágio em Engenharia de Computação / Software', 'Jovem Aprendiz em Rotinas Administrativas', 'Estágio em Engenharia Mecânica',
+    'Estágio em Engenharia Elétrica', 'Jovem Aprendiz em Produção Industrial', 'Estágio em Enfermagem e Saúde Coletiva',
+    'Estágio em Administração e Finanças', 'Jovem Aprendiz em Logística e Estoque', 'Estágio em Sistemas de Informação',
+    'Estágio em Análise de Dados e Excel', 'Jovem Aprendiz em Atendimento e Vendas', 'Estágio em Engenharia de Produção',
+    'Estágio em Direito e Gestão Pública', 'Estágio em Farmácia e Análises Clínicas', 'Jovem Aprendiz em Manutenção e Oficina',
+    'Estágio em Comunicação e Design', 'Estágio em Contabilidade e Departamento Pessoal', 'Estágio em Engenharia Ambiental',
+    'Jovem Aprendiz em Supermercados e Varejo', 'Estágio em Suporte de Redes e Hardware', 'Estágio em Psicologia / Recursos Humanos',
+    'Estágio em Engenharia de Controle e Automação', 'Jovem Aprendiz em Hotelaria e Recepção', 'Estágio em Fisioterapia / Saúde',
+    'Estágio em Gestão da Qualidade', 'Jovem Aprendiz em Serviços Gerais e Copa', 'Estágio em Engenharia Biomédica', 'Estágio em TI e Segurança da Informação'
+  ];
+
+  const internOrgs = [
+    ['UNIFEI / Núcleos de Pesquisa', 'Pinheirinho / BPS'],
+    ['SESI SENAI CFP Aureliano Chaves', 'Avenida'],
+    ['Prefeitura Municipal de Itajubá', 'Estiva'],
+    ['FEPI • Centro Universitário', 'Varginha'],
+    ['SINE Itajubá & Empresas ACIEI', 'Centro'],
+    ['Hospital de Clínicas de Itajubá (HCI)', 'Medicina'],
+    ['Balteau / Polo Industrial', 'Distrito Industrial'],
+    ['Cabelauto Brasil Itajubá', 'Distrito Industrial']
+  ];
+
+  const courseTitles = [
+    'Técnico em Informática (Redes e Programação)', 'Técnico em Administração e Gestão', 'Programação Web Front-End e Lógica',
+    'Eletricista Instalador Predial e Industrial', 'Excel Avançado, Planilhas e Automação', 'Montagem e Manutenção de Computadores',
+    'Cuidador(a) de Idosos e Primeiros Socorros', 'Inglês Técnico para Tecnologia e Indústria', 'Boas Práticas na Manipulação de Alimentos',
+    'Gestão Financeira para MEI e Pequenos Negócios', 'Leitura e Interpretação de Desenho Técnico', 'Introdução à Robótica e Automação',
+    'Atendimento ao Público, Vendas e Caixa', 'Administração de Banco de Dados SQL', 'Segurança do Trabalho e Prevenção de Riscos',
+    'Pacote Office Essencial e Currículo Digital', 'Logística, Estoque e Cadeia de Suprimentos', 'Fotografia, Edição de Imagem e Mídia Social',
+    'Noções de Contabilidade e Rotinas de RH', 'Soldagem Básica e Segurança em Oficina', 'Preparatório para Mercado de Trabalho (Jovens)',
+    'Redes de Computadores e Cabeamento Estruturado', 'Libras Básica para Atendimento ao Cidadão', 'Sustentabilidade, Resíduos e Meio Ambiente',
+    'Empreendedorismo e Plano de Negócios Local', 'Manutenção Preventiva e Metrologia', 'Saúde Bucal e Prevenção Comunitária', 'Criação de Aplicativos e Jogos Básicos'
+  ];
+
+  const courseOrgs = [
+    ['IFSULDEMINAS • Campus Itajubá', 'Pinheirinho / BPS'],
+    ['SESI SENAI CFP Aureliano Chaves', 'Avenida'],
+    ['Qualifica Itajubá • Prefeitura', 'Centro'],
+    ['Projetos de Extensão UNIFEI', 'Pinheirinho / BPS'],
+    ['Sala Mineira do Empreendedor', 'Estiva'],
+    ['CRAS & Centros Comunitários', 'Santa Rosa / Rebourgeon'],
+    ['FEPI • Cursos de Extensão', 'Varginha'],
+    ['ACIEI / CDL Itajubá Capacita', 'Centro']
+  ];
+
+  const shifts = ['Integral (Comercial)', 'Meio Período (Manhã/Tarde)', 'Noturno', 'Escala 12x36 / Turnos'];
+  const areas = ['Tecnologia & TI', 'Indústria & Engenharia', 'Saúde', 'Comércio & Administrativo', 'Logística & Serviços'];
+
+  function fillCategoryTo52(cat, currentCount, rolesArr, orgsArr, prefixId) {
+    let n = 0;
+    while (currentCount + n < 52) {
+      const role = rolesArr[(currentCount + n) % rolesArr.length];
+      const [org, district] = orgsArr[(currentCount + n) % orgsArr.length];
+      const area = cat === 'curso' && role.toLowerCase().includes('informatica')
+        ? 'Tecnologia & TI'
+        : areas[(currentCount + n) % areas.length];
+      const shift = cat === 'curso'
+        ? (n % 2 === 0 ? 'Noturno' : 'Meio Período (Manhã/Tarde)')
+        : (cat === 'estagio' ? 'Meio Período (Manhã/Tarde)' : shifts[(currentCount + n) % shifts.length]);
+
+      const compensation = cat === 'curso'
+        ? '100% Gratuito • Certificado de Conclusão'
+        : (cat === 'estagio'
+          ? `Bolsa R$ ${1050 + ((currentCount + n) % 6) * 100},00 + Auxílio`
+          : `R$ ${1950 + ((currentCount + n) % 9) * 240},00 + Benefícios`);
+
+      const badge = cat === 'curso'
+        ? 'Curso Gratuito • Itajubá'
+        : (cat === 'estagio' ? 'Estágio / Aprendiz • Itajubá' : 'Emprego CLT • Itajubá');
+
+      const item = attachCompanyProfile({
+        id: `${prefixId}-${currentCount + n + 1}`,
+        cat,
+        area,
+        badge,
+        title: `${role} • ${district}`,
+        org,
+        district,
+        shift,
+        compensation,
+        spots: cat === 'curso' ? '30 vagas' : `${2 + ((currentCount + n) % 5)} vagas`,
+        urgent: (currentCount + n) % 5 === 0,
+        info: cat === 'curso'
+          ? `Curso gratuito em ${district}, Itajubá - MG, com conteúdo prático voltado para empregabilidade e formação técnica.`
+          : `Oportunidade presencial em ${district}, Itajubá - MG, com acompanhamento de equipe local e benefícios da categoria.`,
+        requirements: [
+          cat === 'curso'
+            ? 'Documento de identificação e comprovante de residência em Itajubá - MG'
+            : 'Escolaridade compatível com a função e disponibilidade para o turno informado',
+          'Compromisso com assiduidade, ética profissional e trabalho em equipe'
+        ],
+        benefits: cat === 'curso'
+          ? ['Gratuidade integral (sem mensalidade)', 'Certificado válido para currículo e horas complementares']
+          : ['Vale-transporte ou fretado conforme rota', 'Benefícios previstos para a função em Itajubá']
+      }, list.length + n);
+
+      list.push(item);
+      n += 1;
+    }
+  }
+
+  const cEmp = list.filter(x => x.cat === 'emprego').length;
+  const cEst = list.filter(x => x.cat === 'estagio').length;
+  const cCur = list.filter(x => x.cat === 'curso').length;
+
+  fillCategoryTo52('emprego', cEmp, jobRoles, jobOrgs, 'opp-emp');
+  fillCategoryTo52('estagio', cEst, internRoles, internOrgs, 'opp-est');
+  fillCategoryTo52('curso', cCur, courseTitles, courseOrgs, 'opp-cur');
+
+  return list;
 }
 
-opportunitiesData.push({
-id: `opp-${i}`,
-cat,
-badge,
-title,
-org,
-info: 'Oportunidade cadastrada para moradores e estudantes de Itajubá - MG.'
-});
+const opportunitiesData = build156Opportunities();
+
+function updateJobsCounters() {
+  const empCount = opportunitiesData.filter(o => o.cat === 'emprego').length;
+  const estCount = opportunitiesData.filter(o => o.cat === 'estagio').length;
+  const curCount = opportunitiesData.filter(o => o.cat === 'curso').length;
+  const totalCount = opportunitiesData.length;
+
+  const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setT('jobsHeroTotalCount', totalCount);
+  setT('jobsTotalActiveStat', totalCount);
+  setT('countAllOpps', totalCount);
+  setT('countEmpregoOpps', empCount);
+  setT('countEstagioOpps', estCount);
+  setT('countCursoOpps', curCount);
+  setT('sidebarJobsBadge', `${totalCount}+ Vagas`);
+  setT('jobsSavedStat', savedJobIds.size);
+  setT('jobsSavedTabCount', savedJobIds.size);
+  setT('jobsAppliedStat', submittedApplications.length);
+}
+
+function toggleSaveOpportunity(oppId, event) {
+  if (event) event.stopPropagation();
+  if (savedJobIds.has(oppId)) {
+    savedJobIds.delete(oppId);
+    showToast('Oportunidade removida das salvas.');
+  } else {
+    savedJobIds.add(oppId);
+    showToast('Oportunidade salva nos seus favoritos!');
+  }
+  updateJobsCounters();
+  renderOpportunitiesGrid();
+}
+
+function resetJobFilters() {
+  const s = document.getElementById('jobsSearchInput');
+  const a = document.getElementById('jobsAreaFilter');
+  const sh = document.getElementById('jobsShiftFilter');
+  if (s) s.value = '';
+  if (a) a.value = 'all';
+  if (sh) sh.value = 'all';
+  filterOpportunities('all');
 }
 
 function filterOpportunities(cat) {
-currentJobFilter = cat;
-['all', 'emprego', 'estagio', 'curso'].forEach(k => {
-const btn = document.getElementById(`jobFilter-${k}`);
-if (!btn) return;
-btn.className = k === cat
-? 'px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold'
-: 'px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold';
-});
-renderOpportunitiesGrid();
+  currentJobFilter = cat;
+  ['all', 'emprego', 'estagio', 'curso', 'saved'].forEach(k => {
+    const btn = document.getElementById(`jobFilter-${k}`);
+    if (!btn) return;
+    btn.className = k === cat
+      ? 'px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold'
+      : 'px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold';
+  });
+  renderOpportunitiesGrid();
 }
 
 function renderOpportunitiesGrid() {
-const grid = document.getElementById('opportunitiesGrid');
-if (!grid) return;
-const q = normalizeText(document.getElementById('jobsSearchInput')?.value || '');
+  updateJobsCounters();
+  const grid = document.getElementById('opportunitiesGrid');
+  if (!grid) return;
 
-const filtered = opportunitiesData.filter(op => {
-if (currentJobFilter !== 'all' && op.cat !== currentJobFilter) return false;
-if (q && !normalizeText(`${op.title} ${op.org} ${op.info} ${op.badge}`).includes(q)) return false;
-return true;
-});
+  const q = normalizeText(document.getElementById('jobsSearchInput')?.value || '');
+  const areaVal = document.getElementById('jobsAreaFilter')?.value || 'all';
+  const shiftVal = document.getElementById('jobsShiftFilter')?.value || 'all';
 
-grid.innerHTML = filtered.map(op => `
-<div class="bg-white rounded-3xl border border-purple-100 p-5 shadow-sm flex flex-col justify-between gap-4 surface-card">
-<div class="space-y-1.5">
-<span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900">${op.badge}</span>
-<h3 class="text-base font-black text-slate-900 pt-0.5">${op.title}</h3>
-<p class="text-xs font-bold text-purple-700">${op.org}</p>
-<p class="text-xs text-slate-600">${op.info}</p>
-</div>
-<button type="button" onclick="openOpportunityApplyModal('${op.title.replace(/'/g, "\\'")}', '${op.org.replace(/'/g, "\\'")}')" class="w-full py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold">
-Candidatar-se / Inscrever-se
-</button>
-</div>
-`).join('');
+  const filtered = opportunitiesData.filter(op => {
+    if (currentJobFilter === 'saved' && !savedJobIds.has(op.id)) return false;
+    if (currentJobFilter !== 'all' && currentJobFilter !== 'saved' && op.cat !== currentJobFilter) return false;
+    if (areaVal !== 'all' && op.area !== areaVal) return false;
+    if (shiftVal !== 'all' && op.shift !== shiftVal) return false;
+    if (q) {
+      const hay = normalizeText(`${op.title} ${op.org} ${op.district} ${op.area} ${op.info} ${op.badge} ${op.compensation}`);
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const resultsLabel = document.getElementById('jobsResultsLabel');
+  if (resultsLabel) {
+    resultsLabel.textContent = `Exibindo ${filtered.length} de ${opportunitiesData.length} oportunidades em Itajubá - MG (clique em qualquer card para abrir todas as páginas)`;
+  }
+
+  if (!filtered.length) {
+    grid.innerHTML = `
+      <div class="col-span-full bg-white rounded-3xl border border-purple-100 p-8 text-center space-y-2 surface-card">
+        <p class="text-base font-black text-slate-900">Nenhuma oportunidade encontrada com esses filtros</p>
+        <p class="text-xs text-slate-500">Tente limpar os filtros ou buscar por outro termo.</p>
+        <button type="button" onclick="resetJobFilters()" class="mt-2 px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-extrabold">
+          Mostrar Todas as ${opportunitiesData.length} Oportunidades
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(op => {
+    const isSaved = savedJobIds.has(op.id);
+    const alreadyApplied = submittedApplications.some(a => a.oppId === op.id);
+    const catPill = op.cat === 'curso'
+      ? 'bg-emerald-100 text-emerald-900'
+      : (op.cat === 'estagio' ? 'bg-sky-100 text-sky-900' : 'bg-indigo-100 text-indigo-900');
+
+    return `
+      <div
+        role="button"
+        tabindex="0"
+        onclick="openOpportunityApplyModal('${op.id}', 1)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); openOpportunityApplyModal('${op.id}', 1); }"
+        class="bg-white rounded-3xl border border-purple-100 p-5 shadow-sm flex flex-col justify-between gap-4 hover:border-purple-500 hover:shadow-md cursor-pointer transition-all surface-card group"
+      >
+        <div class="space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${catPill}">${op.badge}</span>
+              ${op.urgent ? '<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">⚡ Destaque</span>' : ''}
+            </div>
+            <button type="button" onclick="toggleSaveOpportunity('${op.id}', event)" title="Salvar oportunidade" class="w-8 h-8 rounded-xl border ${isSaved ? 'bg-amber-100 border-amber-400 text-amber-800' : 'bg-slate-50 border-slate-200 text-slate-500'} flex items-center justify-center text-xs font-black shrink-0">
+              ${isSaved ? '🔖' : '☆'}
+            </button>
+          </div>
+
+          <h3 class="text-base font-black text-slate-900 leading-snug group-hover:text-purple-700 transition-colors">${op.title}</h3>
+          <p class="text-xs font-bold text-purple-700">${op.org}</p>
+
+          <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">💰 ${op.compensation}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">📍 ${op.district}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">🕒 ${op.shift}</span>
+          </div>
+
+          <p class="text-xs text-slate-600 line-clamp-2 pt-1">${op.info}</p>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+          <span class="text-[11px] font-extrabold ${alreadyApplied ? 'text-emerald-700' : 'text-purple-700'}">
+            ${alreadyApplied ? '✓ Candidatura enviada' : 'Abrir dossiê completo (4 páginas) →'}
+          </span>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
-function openOpportunityApplyModal(title, org) {
-document.getElementById('actionModalBadge').textContent = 'CANDIDATURA / INSCRIÇÃO • ITAJUBÁ';
-document.getElementById('actionModalTitle').textContent = title;
-document.getElementById('actionModalBody').innerHTML = `
-<p class="text-xs text-slate-600">Instituição / Empresa: <strong>${org}</strong></p>
-<form onsubmit="submitOpportunityApplication(event, '${title.replace(/'/g, "\\'")}')" class="space-y-3">
-<div>
-<label class="font-extrabold block mb-1">Seu Nome Completo</label>
-<input required type="text" placeholder="Ex: João da Silva" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
-</div>
-<div>
-<label class="font-extrabold block mb-1">E-mail ou WhatsApp para Contato</label>
-<input required type="text" placeholder="Ex: (35) 99999-1234" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
-</div>
-<div>
-<label class="font-extrabold block mb-1">Formação / Resumo Profissional</label>
-<input required type="text" placeholder="Ex: Ensino médio completo / Técnico em Informática" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
-</div>
-<button type="submit" class="w-full py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold">
-Confirmar Candidatura / Inscrição
-</button>
-</form>
-`;
-document.getElementById('actionInteractionModal')?.classList.remove('hidden');
+function openOpportunityApplyModal(oppId, page = 1) {
+  const op = opportunitiesData.find(o => o.id === oppId);
+  if (!op) return;
+  activeDossierOppId = oppId;
+  activeDossierPage = page;
+
+  document.getElementById('actionModalBadge').textContent = `${op.area.toUpperCase()} • DOSSIÊ PÁGINA ${page} DE 4`;
+  document.getElementById('actionModalTitle').textContent = op.title;
+
+  const pageTabs = [
+    { p: 1, label: '1. Vaga & Requisitos' },
+    { p: 2, label: '2. Empresa & Fotos' },
+    { p: 3, label: '3. Rotina & Seleção' },
+    { p: 4, label: '4. Candidatar-se' }
+  ];
+
+  const tabsHtml = `
+    <div class="flex flex-wrap gap-1.5 pb-2 border-b border-slate-200">
+      ${pageTabs.map(t => `
+        <button
+          type="button"
+          onclick="openOpportunityApplyModal('${op.id}', ${t.p})"
+          class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold ${page === t.p ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-purple-50'}"
+        >
+          ${t.label}
+        </button>
+      `).join('')}
+    </div>
+  `;
+
+  let bodyHtml = '';
+
+  if (page === 1) {
+    bodyHtml = `
+      <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200 space-y-1.5 surface-subcard">
+        <p class="font-black text-purple-950 text-sm">${op.org}</p>
+        <p class="text-[11px] text-slate-600">📍 Bairro: <strong>${op.district}</strong> • 🕒 Turno: <strong>${op.shift}</strong> • 👥 <strong>${op.spots}</strong></p>
+        <p class="text-xs font-extrabold text-emerald-700">💰 ${op.compensation}</p>
+        <p class="text-xs text-slate-700 pt-1 leading-relaxed">${op.info}</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1 surface-subcard">
+          <p class="text-[10px] font-extrabold uppercase text-purple-700">Requisitos Principais</p>
+          <ul class="list-disc pl-4 space-y-1 text-[11px] text-slate-700">
+            ${(op.requirements || []).map(r => `<li>${r}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1 surface-subcard">
+          <p class="text-[10px] font-extrabold uppercase text-emerald-700">Benefícios & Vantagens</p>
+          <ul class="list-disc pl-4 space-y-1 text-[11px] text-slate-700">
+            ${(op.benefits || []).map(b => `<li>${b}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+  } else if (page === 2) {
+    bodyHtml = `
+      <div class="space-y-3">
+        ${op.photo ? `
+          <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+            <img src="${op.photo}" alt="${op.org}" class="w-full h-48 object-cover" onerror="this.style.display='none'" />
+            <p class="px-3 py-2 text-[11px] font-bold text-slate-700 bg-slate-50">${op.photoCaption || op.org}</p>
+          </div>
+        ` : `
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
+            Instituição cadastrada no balcão municipal de Itajubá - MG.
+          </div>
+        `}
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 surface-subcard">
+          <span class="text-[10px] font-extrabold uppercase text-purple-700">Sobre a Empresa / Instituição</span>
+          <h4 class="text-sm font-black text-slate-900">${op.org}</h4>
+          <p class="text-xs text-slate-700 leading-relaxed">${op.companyAbout}</p>
+          <p class="text-[11px] text-slate-600 pt-1"><strong>Localização:</strong> ${op.companyHq}</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-1 surface-subcard">
+          <span class="text-[10px] font-extrabold uppercase text-indigo-800">Ambiente & Cultura Organizacional</span>
+          <p class="text-xs text-slate-700 leading-relaxed">${op.companyCulture}</p>
+        </div>
+      </div>
+    `;
+  } else if (page === 3) {
+    bodyHtml = `
+      <div class="space-y-3">
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 surface-subcard">
+          <span class="text-[10px] font-extrabold uppercase text-purple-700">Como é a Rotina no Dia a Dia</span>
+          <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">
+            ${(op.dailyRoutine || []).map(d => `<li>${d}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5 surface-subcard">
+          <span class="text-[10px] font-extrabold uppercase text-emerald-800">Etapas do Processo Seletivo / Inscrição</span>
+          <ul class="space-y-1 text-xs font-semibold text-slate-800">
+            ${(op.selectionSteps || []).map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+  } else {
+    bodyHtml = `
+      <form onsubmit="submitOpportunityApplication(event, '${op.id}')" class="space-y-2.5">
+        <div class="p-3 rounded-2xl bg-purple-50 border border-purple-200 text-xs surface-subcard">
+          <p class="font-extrabold text-purple-950">Candidatura para: ${op.title}</p>
+          <p class="text-[11px] text-slate-600">${op.org} • ${op.district}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="appCandidateName" required type="text" placeholder="Seu Nome Completo" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
+          <input id="appCandidateContact" required type="text" placeholder="WhatsApp ou E-mail" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
+        </div>
+        <input id="appCandidateNeighborhood" required type="text" placeholder="Seu Bairro em Itajubá (ex: Santa Rosa, Centro, Pinheirinho)" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
+        <input id="appCandidateSkills" required type="text" placeholder="Formação / Curso ou Experiência (ex: Técnico em Informática)" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200" />
+        <button type="submit" class="w-full py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold">
+          Confirmar Candidatura / Inscrição Agora
+        </button>
+      </form>
+    `;
+  }
+
+  const navFooter = `
+    <div class="flex items-center justify-between pt-3 border-t border-slate-200 gap-2">
+      <button
+        type="button"
+        ${page <= 1 ? 'disabled class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-xs font-bold cursor-not-allowed"' : `onclick="openOpportunityApplyModal('${op.id}', ${page - 1})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold"`}
+      >
+        ← Página Anterior
+      </button>
+      <span class="text-[11px] font-bold text-slate-500">Página ${page} / 4</span>
+      ${page < 4 ? `
+        <button
+          type="button"
+          onclick="openOpportunityApplyModal('${op.id}', ${page + 1})"
+          class="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold"
+        >
+          Próxima Página →
+        </button>
+      ` : `
+        <button
+          type="button"
+          onclick="closeModal('actionInteractionModal')"
+          class="px-3.5 py-1.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold"
+        >
+          Fechar
+        </button>
+      `}
+    </div>
+  `;
+
+  document.getElementById('actionModalBody').innerHTML = tabsHtml + bodyHtml + navFooter;
+  document.getElementById('actionInteractionModal')?.classList.remove('hidden');
 }
 
-function submitOpportunityApplication(e, title) {
-e.preventDefault();
-closeModal('actionInteractionModal');
-showToast(`Inscrição enviada para "${title}"!`);
+function submitOpportunityApplication(e, oppId) {
+  e.preventDefault();
+  const op = opportunitiesData.find(o => o.id === oppId);
+  if (!op) return;
+
+  const candidate = (document.getElementById('appCandidateName')?.value || '').trim();
+  const contact = (document.getElementById('appCandidateContact')?.value || '').trim();
+  const skills = (document.getElementById('appCandidateSkills')?.value || '').trim();
+  const protocol = `EMP-${Math.floor(10000 + Math.random() * 89999)}`;
+
+  submittedApplications.unshift({
+    protocol,
+    oppId: op.id,
+    title: op.title,
+    org: op.org,
+    candidate,
+    contact,
+    skills,
+    date: 'Agora mesmo'
+  });
+
+  renderMyJobApplications();
+  updateJobsCounters();
+  renderOpportunitiesGrid();
+  closeModal('actionInteractionModal');
+  showToast(`Candidatura ${protocol} registrada para ${op.title}!`);
+}
+
+function renderMyJobApplications() {
+  const box = document.getElementById('myJobApplicationsList');
+  if (!box) return;
+  if (!submittedApplications.length) return;
+
+  box.innerHTML = submittedApplications.map(app => `
+    <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 surface-subcard">
+      <div class="space-y-0.5">
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white">${app.protocol}</span>
+          <span class="text-[10px] font-bold text-emerald-800">Registrado • ${app.date}</span>
+        </div>
+        <p class="font-black text-slate-900">${app.title}</p>
+        <p class="text-[11px] text-slate-600">${app.org} • Candidato(a): <strong>${app.candidate}</strong> (${app.skills})</p>
+      </div>
+      <button type="button" onclick="copyTextWithToast('${app.protocol}', 'Protocolo da Vaga')" class="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-[11px] font-bold">
+        Copiar Protocolo
+      </button>
+    </div>
+  `).join('');
 }
 
 // 20. TRANSPARÊNCIA & DIÁRIO OFICIAL
